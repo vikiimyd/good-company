@@ -1,0 +1,418 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Our Wall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one screen. Phone: wall on top, the arc under your thumbs. Wide: arc left, wall right, like the table and the wall. */
+:root {
+  --page: #ECEBF0;      /* the room: a cool, slightly violet grey */
+  --ink: #23212B;
+  --muted: #6B6878;
+  --line: #D6D3DE;
+  --chip: #FFFFFF;
+  --focus: #6F55D9;
+  /* the objects keep their real colours in both themes */
+  --face: #1A1A1F; --face-edge: #2B2B32; --pit: #0A0A0C;
+  --arc-hi: #FFFFFF; --arc-lo: #DCDBD8; --arc-edge: #C9C8C4; --base-top: #F4F4F2; --base-side: #D2D1CD;
+  --h0: #F2826E; --h1: #F6C64E; --h2: #86D4B4; --h3: #B6A2EC;
+  --m-doodle: #F88874; --m-bonjour: #FFC14A; --m-star: #8E6CF0;
+  --display: "Fredoka", "Nunito", ui-rounded, system-ui, sans-serif;
+  --body: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page: #141319; --ink: #ECEAF3; --muted: #A29EB1; --line: #2D2B36; --chip: #1F1D26; --focus: #A994FF; --face-edge: #3A3944; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page: #141319; --ink: #ECEAF3; --muted: #A29EB1; --line: #2D2B36; --chip: #1F1D26; --focus: #A994FF; --face-edge: #3A3944; color-scheme: dark; }
+
+html, body { height: 100%; }
+body { background: var(--page); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 24px; }
+.app { max-width: 1060px; margin: 0 auto; display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 26px; letter-spacing: .2px; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+.stage { display: grid; gap: 10px; grid-template-columns: 1fr; }
+figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+figcaption { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .3px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+svg { display: block; width: 100%; height: auto; max-width: 100%; }
+#wall { max-height: 34vh; }
+#arc { max-height: 44vh; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wall, .arc { justify-items: center; }
+.wall figcaption, .arc figcaption { width: 100%; }
+
+.mini { cursor: grab; outline: none; }
+.mini:active { cursor: grabbing; }
+.mini:focus-visible .ring { stroke: var(--focus); stroke-width: 1.6; }
+.sticker { cursor: pointer; }
+.sticker:focus-visible rect { stroke: var(--focus); stroke-width: 1.4; }
+.keytag { cursor: pointer; }
+.keytag:focus-visible rect { stroke: var(--focus); stroke-width: 1.4; }
+
+.panel { display: grid; gap: 10px; }
+.modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mode { font: 600 15px/1.1 var(--display); letter-spacing: .6px; color: var(--ink); background: var(--chip); border: 1.5px solid var(--line);
+  border-radius: 12px; padding: 10px 6px 9px; display: grid; gap: 4px; justify-items: center; cursor: pointer; min-width: 0; }
+.mode small { font: 400 11.5px/1.25 var(--body); letter-spacing: 0; color: var(--muted); text-align: center; }
+.mode[aria-pressed="true"] { border-color: var(--mc); box-shadow: inset 0 -4px 0 var(--mc); }
+.mode:focus-visible, .keybtn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.keybtn { font: 600 14px/1 var(--body); color: var(--ink); background: var(--chip); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+.keybtn[aria-pressed="false"] { color: var(--muted); }
+.hint { margin: 0; color: var(--muted); font-size: 13.5px; flex: 1 1 220px; min-width: 0; }
+
+.readout { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+.readout li { display: grid; grid-template-columns: 12px auto 1fr; align-items: center; gap: 8px; font-size: 13.5px; min-width: 0; }
+.dot { width: 12px; height: 12px; border-radius: 4px; }
+.readout b { font-weight: 700; }
+.readout span.state { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 820px) {
+  .stage { grid-template-columns: 1fr 1.25fr; align-items: center; gap: 24px; }
+  .stage .arc { order: -1; }
+  #wall, #arc { max-height: 62vh; }
+}
+@media (prefers-reduced-motion: reduce) { .ringrot { transition: none !important; } }
+</style>
+
+<main class="app">
+  <header>
+    <h1>Our Wall</h1>
+    <p>A mini pointing straight up keeps its twin on the wall flat. Twist it past 15° either way: the twin pops out, then turns to the same angle. Back to straight up and it goes flat again.</p>
+  </header>
+
+  <section class="stage">
+    <figure class="wall">
+      <svg id="wall" viewBox="-192 -132 384 264" role="img" aria-label="The wall box with four moving holds"></svg>
+      <figcaption><span>Wall box · 36 × 24 cm</span><span id="wallnote">simulated</span></figcaption>
+    </figure>
+    <figure class="arc">
+      <svg id="arc" viewBox="-108 -174 216 222" aria-label="The arc panel with four mini holds you can twist"></svg>
+      <figcaption><span>Arc panel · 20 cm wide</span><span>drag a mini to twist · tap: up / out</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="panel" aria-label="Controls">
+    <div class="modes" role="group" aria-label="Rim mode">
+      <button class="mode" id="m0" type="button" style="--mc: var(--m-doodle)" aria-pressed="true">DOODLE<small>your own route</small></button>
+      <button class="mode" id="m1" type="button" style="--mc: var(--m-bonjour)" aria-pressed="false">BONJOUR<small>the top one waves</small></button>
+      <button class="mode" id="m2" type="button" style="--mc: var(--m-star)" aria-pressed="false">★ STAR<small>a stranger’s route</small></button>
+    </div>
+    <div class="row">
+      <button class="keybtn" id="key" type="button" aria-pressed="true">Key on · checked in</button>
+      <p class="hint" id="hint"></p>
+    </div>
+    <ul class="readout" id="readout" aria-live="polite"></ul>
+  </section>
+</main>
+
+<script>
+const G = {"grid": [[-150.0, -90.0], [-150.0, -60.0], [-150.0, -30.0], [-150.0, 0.0], [-150.0, 30.0], [-150.0, 60.0], [-150.0, 90.0], [-120.0, -90.0], [-120.0, -60.0], [-120.0, -30.0], [-120.0, 0.0], [-120.0, 60.0], [-120.0, 90.0], [-90.0, -90.0], [-90.0, -60.0], [-90.0, 60.0], [-90.0, 90.0], [-60.0, -90.0], [-60.0, -60.0], [-60.0, -30.0], [-60.0, 0.0], [-60.0, 30.0], [-60.0, 60.0], [-60.0, 90.0], [-30.0, -90.0], [-30.0, -60.0], [-30.0, -30.0], [-30.0, 0.0], [-30.0, 30.0], [-30.0, 60.0], [-30.0, 90.0], [0.0, 0.0], [30.0, -90.0], [30.0, -60.0], [30.0, -30.0], [30.0, 0.0], [30.0, 30.0], [30.0, 60.0], [30.0, 90.0], [60.0, -90.0], [60.0, -60.0], [60.0, -30.0], [60.0, 0.0], [60.0, 30.0], [60.0, 60.0], [60.0, 90.0], [90.0, -90.0], [90.0, -60.0], [90.0, 60.0], [90.0, 90.0], [120.0, -90.0], [120.0, -60.0], [120.0, -30.0], [120.0, 0.0], [120.0, 30.0], [120.0, 60.0], [120.0, 90.0], [150.0, -90.0], [150.0, -60.0], [150.0, -30.0], [150.0, 0.0], [150.0, 30.0], [150.0, 60.0], [150.0, 90.0]], "deco": {"moon": "M5.4,12.3 L7.6,12.2 L9.8,11.8 L11.9,11.0 L13.9,10.0 L15.7,8.8 L17.4,7.3 L19.4,4.9 L20.0,2.2 L16.9,1.4 L15.1,1.7 L13.3,1.8 L11.6,1.7 L9.8,1.4 L8.1,0.8 L6.6,0.0 L5.1,-1.0 L3.7,-2.1 L2.6,-3.5 L1.2,-5.6 L0.5,-7.3 L0.1,-9.0 L-0.2,-10.7 L-0.2,-12.5 L0.1,-14.3 L0.5,-16.0 L1.3,-18.5 L-1.4,-20.2 L-3.2,-19.3 L-5.1,-18.1 L-6.8,-16.6 L-8.2,-14.9 L-9.9,-12.2 L-10.8,-10.2 L-11.3,-8.0 L-11.6,-5.8 L-11.6,-3.6 L-11.4,-1.4 L-10.8,0.9 L-9.9,2.9 L-8.8,4.8 L-7.4,6.6 L-5.8,8.2 L-4.1,9.5 L-1.3,11.0 L0.8,11.7 L3.0,12.2 L5.3,12.3Z", "clover": "M-11.5,17.5 L-10.5,17.2 L-8.0,14.3 L-5.5,15.4 L-3.1,15.4 L-1.1,14.3 L1.3,14.4 L3.4,15.5 L5.8,15.4 L7.7,14.1 L8.8,11.9 L4.2,2.9 L12.8,8.5 L14.7,7.1 L15.6,4.9 L15.3,2.6 L13.8,0.7 L14.8,-1.7 L15.6,-4.0 L15.1,-6.3 L13.6,-8.1 L11.3,-8.9 L8.9,-11.0 L8.3,-13.3 L6.6,-15.0 L4.3,-15.6 L2.0,-15.0 L-0.6,-13.8 L-2.3,-15.1 L-4.6,-15.6 L-6.8,-14.8 L-8.4,-13.0 L-8.9,-10.8 L-11.6,-8.9 L-13.8,-7.9 L-15.3,-6.0 L-15.6,-3.7 L-14.6,-1.5 L-14.0,0.9 L-15.4,2.8 L-15.5,5.2 L-14.5,7.3 L-12.5,8.7 L-13.2,14.5 L-13.5,15.5 L-13.2,16.5 L-12.5,17.2 L-11.5,17.5Z", "heart": "M0.7,14.6 L9.6,5.4 L10.9,4.7 L11.8,4.0 L12.6,3.2 L13.4,2.1 L13.9,1.0 L14.3,-0.4 L14.5,-1.6 L14.4,-3.0 L14.2,-4.1 L13.9,-5.1 L13.2,-6.4 L12.5,-7.3 L11.4,-8.3 L10.4,-9.0 L9.2,-9.5 L8.1,-9.8 L6.9,-10.0 L5.5,-9.9 L4.3,-9.7 L3.0,-9.2 L2.0,-8.6 L0.9,-7.7 L-0.8,-7.6 L-1.7,-8.4 L-2.9,-9.1 L-4.0,-9.6 L-5.4,-9.9 L-6.6,-10.0 L-8.0,-9.9 L-9.0,-9.6 L-10.1,-9.1 L-11.3,-8.4 L-12.2,-7.6 L-13.1,-6.5 L-13.7,-5.5 L-14.1,-4.5 L-14.4,-3.1 L-14.5,-1.9 L-14.4,-0.5 L-14.0,0.6 L-13.5,1.9 L-12.8,2.9 L-12.1,3.7 L-11.0,4.6 L-10.0,5.2 L-0.1,14.7Z", "balloon": "M1.4,16.5 L3.3,12.6 L4.8,10.9 L5.9,10.3 L7.4,9.2 L8.8,7.8 L9.7,6.7 L10.7,5.0 L11.3,3.7 L12.0,1.7 L12.4,-0.4 L12.5,-1.8 L12.4,-3.9 L12.1,-6.0 L11.8,-7.4 L11.0,-9.3 L10.4,-10.6 L9.3,-12.2 L7.9,-13.7 L6.9,-14.6 L5.4,-15.6 L4.2,-16.2 L2.4,-16.7 L0.6,-17.0 L-0.6,-17.0 L-2.4,-16.7 L-4.2,-16.2 L-5.4,-15.6 L-6.9,-14.6 L-7.9,-13.7 L-9.3,-12.2 L-10.4,-10.6 L-11.0,-9.3 L-11.8,-7.4 L-12.1,-6.0 L-12.4,-3.9 L-12.5,-1.8 L-12.4,-0.4 L-12.0,1.7 L-11.3,3.7 L-10.7,5.0 L-9.7,6.7 L-8.8,7.8 L-7.4,9.2 L-5.9,10.3 L-4.8,10.9 L-3.3,12.6 L-1.5,16.5Z", "horseshoe": "M0.1,5.2 L2.3,5.1 L5.4,4.4 L7.6,3.5 L10.3,1.8 L12.1,0.2 L14.1,-2.3 L15.3,-4.3 L16.4,-7.3 L16.9,-9.6 L17.0,-20.7 L12.7,-23.0 L10.4,-25.2 L7.0,-25.3 L6.5,-11.7 L6.4,-10.5 L6.1,-9.6 L5.6,-8.5 L5.1,-7.8 L4.3,-6.9 L3.6,-6.3 L2.5,-5.8 L1.7,-5.5 L0.5,-5.3 L-0.4,-5.3 L-1.6,-5.5 L-2.5,-5.8 L-3.3,-6.1 L-4.3,-6.9 L-4.9,-7.5 L-5.6,-8.5 L-6.0,-9.3 L-6.4,-10.5 L-6.5,-11.4 L-7.4,-25.8 L-10.4,-25.2 L-12.7,-23.0 L-17.0,-20.8 L-16.9,-9.6 L-16.4,-7.3 L-15.3,-4.3 L-14.2,-2.4 L-12.7,-0.5 L-10.4,1.7 L-8.4,3.0 L-5.5,4.3 L-3.2,4.9 L-0.1,5.2Z"}, "decoList": [["clover", -150.0, 90.0, 15, "mint"], ["balloon", -60.0, 90.0, -10, "coral"], ["moon", 90.0, 90.0, 20, "yellow"], ["heart", 150.0, 60.0, -15, "coral"], ["moon", -30.0, 0.0, 0, "lavender"], ["balloon", 30.0, 0.0, 15, "mint"], ["horseshoe", -150.0, -60.0, -20, "yellow"], ["heart", -90.0, -90.0, 12, "lavender"], ["horseshoe", 60.0, -90.0, -75, "lavender"], ["clover", 150.0, -90.0, -10, "yellow"]], "hold": "M-4.7,44.5 L-3.5,44.0 L-1.5,42.1 L-0.1,39.8 L0.3,38.5 L0.3,35.8 L0.2,33.1 L-0.0,31.8 L-0.1,29.1 L0.1,26.4 L0.4,25.1 L1.3,22.5 L2.9,20.3 L3.7,19.2 L5.7,17.5 L7.5,15.5 L8.6,14.6 L10.4,12.6 L11.5,10.2 L12.0,9.0 L11.8,6.3 L11.6,3.6 L11.3,2.2 L10.0,-0.1 L8.4,-2.1 L7.6,-3.2 L6.1,-5.5 L4.5,-7.7 L3.8,-8.9 L2.3,-11.1 L1.3,-13.5 L1.0,-14.9 L0.3,-17.5 L-0.4,-20.1 L-0.5,-21.4 L-0.2,-24.1 L0.4,-26.8 L0.8,-28.0 L1.8,-30.6 L2.6,-33.2 L3.0,-34.5 L3.9,-37.0 L4.1,-39.7 L4.3,-41.1 L3.5,-43.6 L1.3,-44.9 L-0.0,-44.9 L-2.5,-44.0 L-4.1,-42.1 L-6.3,-40.8 L-7.5,-40.1 L-9.8,-38.7 L-11.9,-36.9 L-12.6,-35.8 L-14.1,-33.7 L-15.6,-31.5 L-16.4,-30.4 L-17.8,-28.1 L-19.3,-25.8 L-20.1,-24.7 L-20.9,-22.1 L-22.2,-19.9 L-22.1,-18.5 L-21.4,-16.0 L-19.7,-13.9 L-18.7,-13.0 L-16.5,-11.4 L-14.4,-9.6 L-13.4,-8.7 L-11.6,-6.8 L-10.4,-4.3 L-9.6,-3.2 L-8.6,-0.8 L-7.5,1.7 L-7.5,3.1 L-7.1,5.8 L-7.1,8.5 L-7.3,9.8 L-8.3,12.3 L-9.3,14.8 L-10.0,15.9 L-11.1,18.4 L-12.3,20.8 L-13.0,22.0 L-13.9,24.5 L-14.8,27.1 L-15.0,28.5 L-15.6,31.0 L-15.6,33.7 L-15.4,35.0 L-14.5,37.6 L-13.4,40.0 L-12.7,41.2 L-11.0,43.2 L-8.7,44.6 L-6.0,44.9Z", "cut": "M-5.2,47.3 L-3.9,46.8 L-1.8,45.8 L0.1,44.0 L1.3,42.2 L2.2,40.6 L3.0,37.5 L2.8,35.6 L2.6,32.8 L2.3,30.4 L2.5,27.9 L2.8,25.9 L3.6,23.6 L4.2,22.8 L6.2,20.0 L8.4,18.2 L9.3,17.3 L11.3,15.3 L13.2,12.9 L14.3,9.8 L14.4,8.7 L14.3,4.9 L14.0,3.1 L13.4,0.9 L11.9,-1.7 L11.1,-4.6 L10.0,-6.7 L7.6,-9.3 L5.6,-10.6 L4.6,-12.2 L3.7,-14.1 L3.1,-16.8 L2.7,-18.1 L2.1,-20.6 L2.2,-23.6 L2.4,-24.9 L3.2,-27.2 L4.1,-29.8 L5.0,-32.4 L5.4,-33.8 L6.4,-36.9 L6.6,-39.4 L6.8,-41.4 L5.8,-44.7 L3.5,-46.9 L1.9,-47.3 L-0.3,-47.4 L-2.6,-46.9 L-3.8,-46.1 L-5.9,-44.3 L-6.9,-43.2 L-8.7,-42.2 L-11.0,-40.9 L-12.6,-39.6 L-13.9,-38.3 L-15.2,-36.2 L-16.9,-34.3 L-18.5,-31.8 L-19.2,-30.5 L-20.7,-28.3 L-22.5,-25.5 L-23.3,-22.9 L-24.6,-20.7 L-24.6,-18.2 L-24.3,-16.2 L-22.7,-13.4 L-21.3,-11.9 L-20.2,-11.0 L-18.0,-9.4 L-15.2,-6.9 L-14.3,-6.1 L-12.7,-3.4 L-11.9,-1.2 L-11.9,1.2 L-11.1,4.6 L-9.6,7.1 L-9.6,8.3 L-10.0,10.1 L-11.0,12.7 L-12.4,15.1 L-13.3,17.2 L-14.0,18.5 L-15.3,21.2 L-16.2,23.6 L-17.2,26.5 L-17.8,28.4 L-18.1,29.5 L-18.1,33.7 L-17.8,35.6 L-17.3,37.3 L-16.2,40.2 L-14.7,42.7 L-13.7,44.0 L-11.6,46.0 L-9.2,47.0 L-6.2,47.4Z", "seams": [-45.0, 45.0]};
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const FLAT = -128, ME = 0, HI = 1, QM = 2;
+const NAMES = ['Bottom', 'Left', 'Right', 'Top'];
+const COL = ['var(--h0)', 'var(--h1)', 'var(--h2)', 'var(--h3)'];
+const MODE_COL = ['var(--m-doodle)', 'var(--m-bonjour)', 'var(--m-star)'];
+const HINTS = [
+  'DOODLE: every mini you twist away from straight up pops its twin out. Make your own route.',
+  'BONJOUR: only the top hold comes out. It waves hello, then points where you aim the top mini.',
+  'STAR: the arc picks a stranger’s route. It climbs out one hold at a time from the bottom.'
+];
+
+// ------------------------------------------------------------------ the wall box (same numbers as the firmware, hold_box_v2.ino)
+const PUSH_TIME = 2.0, TURN_RATE = 45, MAX_MOVING = 2, STAGGER = 150, SHARE = 1500, ROUTE_STEP = 600, MAX_TURN = 85;
+const ROUTES = [[-46, FLAT, 46, 0], [46, -46, FLAT, 0]];   // the arc's STAR routes: bottom > right > top, bottom > left > top
+const HOLDS = [[0, -66], [-96, 0], [96, 0], [0, 66]];      // mm on the 360 x 240 face, y up
+const H = HOLDS.map(() => ({ wantOut: false, wantDeg: 0, phase: 'flush', push: 0, turn: 0, aim: 0, moving: false, waiting: false, movingSince: 0, waitingSince: 0, outSince: 0 }));
+let wMode = ME, starClearing = false, lastStart = -1e9, clock = 0;
+
+function applyState(m) {
+  if (m.mode === QM && wMode !== QM) starClearing = true;
+  wMode = m.mode;
+  H.forEach((h, i) => { h.wantOut = m.key && m.deg[i] !== FLAT && !starClearing; if (h.wantOut) h.wantDeg = clamp(m.deg[i], -MAX_TURN, MAX_TURN); });
+}
+function routeAllows(i, now) {
+  if (wMode !== QM) return true;
+  for (let j = 0; j < i; j++) { const p = H[j]; if (p.wantOut && (p.phase !== 'out' || now - p.outSince < ROUTE_STEP)) return false; }
+  return true;
+}
+function wantsToMove(i, now) {
+  const h = H[i];
+  if (h.phase === 'flush') return h.wantOut && routeAllows(i, now);
+  if (h.phase === 'out') return !h.wantOut || Math.abs(h.wantDeg - h.turn) > (h.moving ? 0.5 : 2.0);
+  return true;
+}
+function shareMoves(now) {
+  let busy = 0, queue = false;
+  H.forEach((h, i) => {
+    if (!wantsToMove(i, now)) { h.moving = h.waiting = false; return; }
+    if (h.moving) busy++; else { if (!h.waiting) { h.waiting = true; h.waitingSince = now; } queue = true; }
+  });
+  if (queue && busy >= MAX_MOVING) for (const h of H) if (h.moving && h.phase === 'out' && now - h.movingSince > SHARE) { h.moving = false; h.waiting = true; h.waitingSince = now; busy--; break; }
+  if (busy < MAX_MOVING && now - lastStart >= STAGGER) {
+    let first = null; for (const h of H) if (h.waiting && (!first || h.waitingSince < first.waitingSince)) first = h;
+    if (first) { first.waiting = false; first.moving = true; first.movingSince = lastStart = now; }
+  }
+}
+function moveHold(h, now, dt) {
+  if (!h.moving) dt = 0;
+  const pushStep = dt / PUSH_TIME;
+  switch (h.phase) {
+    case 'flush': if (h.wantOut && h.moving) h.phase = 'out-going'; break;
+    case 'out-going': if (!h.wantOut) { h.phase = 'in-going'; break; } h.push = Math.min(1, h.push + pushStep); if (h.push >= 1) { h.phase = 'out'; h.aim = 0; h.outSince = now; } break;
+    case 'out': { if (!h.wantOut) { h.phase = 'upright'; break; } h.aim += (h.wantDeg - h.aim) * Math.min(1, dt * 12); const st = TURN_RATE * dt; h.turn += clamp(h.aim - h.turn, -st, st); break; }
+    case 'upright': { if (h.wantOut) { h.phase = 'out'; break; } const st = TURN_RATE * dt; h.turn += clamp(-h.turn, -st, st); if (Math.abs(h.turn) < 0.5) { h.turn = 0; h.phase = 'in-going'; } break; }
+    case 'in-going': if (h.wantOut) { h.phase = 'out-going'; break; } h.push = Math.max(0, h.push - pushStep); if (h.push <= 0) h.phase = 'flush'; break;
+  }
+}
+function wallStep(now, dt) {
+  shareMoves(now);
+  for (const h of H) moveHold(h, now, dt);
+  if (starClearing && (wMode !== QM || H.every(h => h.phase === 'flush'))) starClearing = false;
+}
+
+// ------------------------------------------------------------------ the arc panel (same logic as arc_panel.ino)
+const knob = [-30, 0, 40, 0];          // degrees the minis point, + = counter-clockwise, 0 = up; the pots turn +-150
+const picked = knob.map(a => Math.abs(a) > 18);   // 11-09 "0 = 0": straight up = the wall hold stays in
+let mode = ME, key = true, route = 0;
+const POP_MS = 1600, WAVE_MS = 2400, WAVE_PERIOD = 600, WAVE_DEG = 25;
+let waveFrom = 0, waveFor = 999, wasWave = false, lastTopDeg = 0, topStill = 0;
+function updatePicked() { knob.forEach((a, i) => { const m = Math.abs(a); if (!picked[i] && m > 18) picked[i] = true; if (picked[i] && m < 12) picked[i] = false; }); }
+function updateWave(now) {
+  const on = key && mode === HI && picked[3];
+  if (on && !wasWave) { waveFrom = now + POP_MS; waveFor = knob[3]; }
+  if (Math.abs(knob[3] - lastTopDeg) > 3) { lastTopDeg = knob[3]; topStill = now; }
+  if (on && wasWave && now - topStill > 500 && Math.abs(knob[3] - waveFor) > 15 && now > waveFrom + WAVE_MS) { waveFrom = now; waveFor = knob[3]; }
+  wasWave = on;
+}
+function waveOffset(now) { if (!waveFrom || now < waveFrom || now > waveFrom + WAVE_MS) return 0; return Math.round(WAVE_DEG * Math.sin(2 * Math.PI * (now - waveFrom) / WAVE_PERIOD)); }
+function arcState(now) {
+  const m = { mode, key, deg: [FLAT, FLAT, FLAT, FLAT] };
+  if (!key) return m;
+  for (let i = 0; i < 4; i++) {
+    if (mode === QM) m.deg[i] = ROUTES[route][i];
+    else if (mode === HI && i !== 3) m.deg[i] = FLAT;
+    else if (picked[i]) m.deg[i] = clamp(Math.round(knob[i]) + (mode === HI ? waveOffset(now) : 0), -90, 90);
+  }
+  return m;
+}
+
+// ------------------------------------------------------------------ drawing: the wall
+const wall = document.getElementById('wall');
+const defs = el('defs', {}, wall);
+const fg = el('linearGradient', { id: 'facegrad', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+el('stop', { offset: 0, 'stop-color': '#26262C' }, fg); el('stop', { offset: 1, 'stop-color': '#151519' }, fg);
+const blur = el('filter', { id: 'soft', x: '-30%', y: '-30%', width: '160%', height: '160%' }, defs); el('feGaussianBlur', { stdDeviation: 3.2 }, blur);
+el('rect', { x: -182, y: -122, width: 364, height: 244, rx: 9, fill: 'var(--face-edge)' }, wall);
+el('rect', { x: -180, y: -120, width: 360, height: 240, rx: 7, fill: 'url(#facegrad)' }, wall);
+for (const s of G.seams) el('line', { x1: s, y1: -120, x2: s, y2: 120, stroke: '#0E0E11', 'stroke-width': 0.8 }, wall);
+for (const [x, y] of G.grid) el('circle', { cx: x, cy: -y, r: 2, fill: 'var(--pit)' }, wall);
+const DECO_COL = { coral: 'var(--h0)', yellow: 'var(--h1)', mint: 'var(--h2)', lavender: 'var(--h3)' };
+for (const [shape, x, y, turn, colour] of G.decoList) {
+  const g = el('g', { transform: `translate(${x} ${-y}) rotate(${-turn})` }, wall);
+  el('path', { d: G.deco[shape], fill: DECO_COL[colour], opacity: 0.92 }, g);
+}
+const holdG = HOLDS.map(([x, y], i) => {
+  el('path', { d: G.cut, transform: `translate(${x} ${-y})`, fill: 'var(--pit)' }, wall);
+  const shadow = el('path', { d: G.hold, fill: '#000', filter: 'url(#soft)', opacity: 0 }, wall);
+  const g = el('g', {}, wall);
+  el('path', { d: G.hold, fill: COL[i], stroke: 'rgba(0,0,0,.25)', 'stroke-width': 0.6 }, g);
+  const shine = el('path', { d: G.hold, fill: 'none', stroke: 'rgba(255,255,255,.55)', 'stroke-width': 1.4, 'stroke-dasharray': '30 400', 'stroke-dashoffset': 8, opacity: 0 }, g);
+  const label = el('text', { 'font-family': 'IBM Plex Mono, ui-monospace, monospace', 'font-size': 10, fill: '#E9E7EE', 'text-anchor': 'middle', opacity: 0 }, wall);
+  return { g, shadow, shine, label, x, y: -y };
+});
+function drawWall() {
+  H.forEach((h, i) => {
+    const o = holdG[i], p = h.push, s = 1 + 0.07 * p;
+    o.g.setAttribute('transform', `translate(${o.x} ${o.y}) rotate(${-h.turn}) scale(${s})`);
+    o.g.style.filter = p > 0 ? '' : 'brightness(.82)';
+    o.shadow.setAttribute('transform', `translate(${o.x + 4 * p} ${o.y + 6 * p}) rotate(${-h.turn}) scale(${s})`);
+    o.shadow.setAttribute('opacity', (0.42 * p).toFixed(3));
+    o.shine.setAttribute('opacity', (0.9 * p).toFixed(3));
+    const out = h.phase !== 'flush';
+    o.label.setAttribute('opacity', out ? 1 : 0);
+    const lx = i === 0 ? o.x - 50 : i === 3 ? o.x + 50 : o.x, ly = i === 0 ? o.y + 30 : i === 3 ? o.y - 26 : o.y + 62;
+    o.label.setAttribute('x', lx); o.label.setAttribute('y', ly);
+    o.label.textContent = h.phase === 'out' ? `${Math.round(h.turn) > 0 ? '+' : ''}${Math.round(h.turn)}°` : h.phase === 'out-going' ? `${Math.round(22 * h.push)} mm` : '';
+  });
+}
+
+// ------------------------------------------------------------------ drawing: the arc (seen from the front, a little from above)
+const arc = document.getElementById('arc');
+const K = 0.32, R = 75;                                  // depth squash; the arc's radius in mm
+const P = (r, a, h = 0) => [r * Math.sin(a * Math.PI / 180), -h + K * r * Math.cos(a * Math.PI / 180)];
+const ad = el('defs', {}, arc);
+const ag = el('linearGradient', { id: 'arcgrad', x1: 0, y1: 0, x2: 1, y2: 0 }, ad);
+[[0, 'var(--arc-lo)'], [0.32, 'var(--arc-hi)'], [0.55, 'var(--arc-hi)'], [1, 'var(--arc-lo)']].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, ag));
+const msh = el('filter', { id: 'msh', x: '-40%', y: '-40%', width: '180%', height: '180%' }, ad); el('feDropShadow', { dx: 0.8, dy: 1.6, stdDeviation: 1.1, 'flood-opacity': 0.28 }, msh);
+const pts = (list) => list.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+const ringPts = (r, a0, a1, h = 0, n = 40) => Array.from({ length: n + 1 }, (_, k) => P(r, a0 + (a1 - a0) * k / n, h));
+// base slab: a rounded plan 200 wide, from 30 mm behind the arc's centre to 104 in front of it, 8 mm thick
+const basePlan = [];
+for (let k = 0; k <= 60; k++) { const a = -90 + 180 * k / 60; basePlan.push([100 * Math.sin(a * Math.PI / 180), 4 + 100 * Math.cos(a * Math.PI / 180)]); }
+basePlan.push([100, -30], [-100, -30]);
+const toScreen = ([x, y], h) => [x, -h + K * y];
+el('polygon', { points: pts(basePlan.map(p => toScreen(p, 0))), fill: 'var(--base-side)' }, arc);
+el('polygon', { points: pts(basePlan.map(p => toScreen(p, 8))), fill: 'var(--base-top)', stroke: 'var(--arc-edge)', 'stroke-width': 0.6 }, arc);
+// the rim ring round the arc's foot, r 81.5 - 100, with three stickers; it turns so the chosen one sits at the pointer
+const rimG = el('g', {}, arc);
+el('polygon', { points: pts([...ringPts(100.5, -84, 84, 8.2), ...ringPts(81.5, 84, -84, 8.2)]), fill: '#ECEBE8', stroke: 'var(--arc-edge)', 'stroke-width': 0.5 }, rimG);
+const STICK = [{ t: 'DOODLE', c: 'var(--m-doodle)' }, { t: 'BONJOUR', c: 'var(--m-bonjour)' }, { t: '★', c: 'var(--m-star)' }];
+const stickerEls = STICK.map((s, m) => {
+  const g = el('g', { class: 'sticker', tabindex: 0, role: 'button', 'aria-label': ['DOODLE', 'BONJOUR', 'STAR'][m] + ' mode' }, rimG);
+  const r = el('rect', { width: s.t.length > 1 ? 30 : 12, height: 8, rx: 3, fill: s.c, stroke: 'none' }, g);
+  const t = el('text', { 'font-family': 'Fredoka, Nunito, sans-serif', 'font-weight': 600, 'font-size': s.t.length > 1 ? 5.6 : 6.4, fill: '#2A2530', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+  t.textContent = s.t;
+  g.addEventListener('click', () => setMode(m));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMode(m); } });
+  return { g, r, w: s.t.length > 1 ? 30 : 12 };
+});
+const STICK_AT = [-34, 0, 34];                         // sticker angles on the ring
+let rimAngle = -STICK_AT[0], rimTarget = -STICK_AT[0];
+function drawRim() {
+  stickerEls.forEach((s, m) => {
+    const a = STICK_AT[m] + rimAngle, [x, y] = P(91, a, 8.2);
+    const vis = Math.abs(a) < 80;
+    s.g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(0.55 + 0.45 * Math.cos(a * Math.PI / 180)).toFixed(3)} 1) translate(${-s.w / 2} -4)`);
+    s.g.querySelector('text').setAttribute('x', s.w / 2); s.g.querySelector('text').setAttribute('y', 4);
+    s.g.style.display = vis ? '' : 'none';
+  });
+}
+// the pointer: a small fixed notch on the base right in front of the ring
+const [px, py] = P(103.5, 0, 8.2);
+el('path', { d: `M${px - 4},${py + 4.2} L${px + 4},${py + 4.2} L${px},${py - 1.2}Z`, fill: '#3B3746' }, arc);
+// the arc itself: +-70 degrees round a 75 mm radius, 170 tall
+const A0 = -70, A1 = 70, HT = 170;
+el('polygon', { points: pts([...ringPts(R + 2.5, A0, A1, 8), ...ringPts(R + 2.5, A1, A0, HT)]), fill: 'url(#arcgrad)', stroke: 'var(--arc-edge)', 'stroke-width': 0.7 }, arc);
+el('polygon', { points: pts([...ringPts(R + 2.5, A0, A1, HT), ...ringPts(R - 2.5, A1, A0, HT)]), fill: 'var(--arc-hi)', stroke: 'var(--arc-edge)', 'stroke-width': 0.5 }, arc);
+// the key: a tag on the base at the user's right; on its pocket = checked in
+const kp = toScreen([89, -14], 8);           // the key pocket: behind the arc's right end, clear of the rim
+el('rect', { x: kp[0] - 10, y: kp[1] - 4, width: 20, height: 8, rx: 2.5, fill: '#E2E1DD', stroke: 'var(--arc-edge)', 'stroke-width': 0.4 }, arc);
+const keyG = el('g', { class: 'keytag', tabindex: 0, role: 'button' }, arc);
+const keyBody = el('rect', { width: 18, height: 7, rx: 3, fill: 'var(--h3)', stroke: '#2A2530', 'stroke-width': 0.4 }, keyG);
+el('circle', { cx: 3.6, cy: 3.5, r: 1.3, fill: 'var(--base-top)' }, keyG);
+const keyTxt = el('text', { x: 11, y: 3.6, 'font-family': 'Fredoka, Nunito, sans-serif', 'font-weight': 600, 'font-size': 3.8, fill: '#2A2530', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, keyG);
+keyTxt.textContent = 'KEY';
+keyG.addEventListener('click', () => setKey(!key));
+keyG.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setKey(!key); } });
+function drawKey() { const dx = key ? 0 : 2, dy = key ? 0 : 13; keyG.setAttribute('transform', `translate(${kp[0] - 9 + dx} ${kp[1] - 3.5 + dy}) rotate(${key ? 0 : -14})`); keyG.setAttribute('aria-label', key ? 'Key on: tap to take it off' : 'Key off: tap to put it on'); }
+// the four minis (the same wave shape as the wall holds, 2.5 x smaller), each a knob you twist
+const MINIS = [[0, 47], [-52, 87.5], [52, 87.5], [0, 128]];
+const MS = 0.32;                                         // the mini is the wall hold scaled by 1 / (1.25 * 2.5)
+const miniEls = MINIS.map(([a, h], i) => {
+  const [x, y] = P(R + 2.5, a, h);
+  const g = el('g', { class: 'mini', transform: `translate(${x.toFixed(2)} ${y.toFixed(2)})`, tabindex: 0, role: 'slider', 'aria-label': `${NAMES[i]} mini`, 'aria-valuemin': -150, 'aria-valuemax': 150 }, arc);
+  const route = el('circle', { r: 19, fill: 'none', stroke: 'var(--m-star)', 'stroke-width': 1.6, 'stroke-dasharray': '3 3', opacity: 0 }, g);
+  el('circle', { class: 'ring', r: 17.5, fill: '#F0EFEC', stroke: 'var(--arc-edge)', 'stroke-width': 0.6 }, g);
+  el('circle', { r: 17.5, fill: 'transparent' }, g);
+  const rot = el('g', {}, g);
+  el('path', { d: G.hold, transform: `scale(${MS})`, fill: COL[i], stroke: 'rgba(0,0,0,.28)', 'stroke-width': 1.6, filter: 'url(#msh)' }, rot);
+  el('circle', { cx: 0, cy: -11.5, r: 1.5, fill: '#2A2530', opacity: 0.7 }, rot);   // the end that points
+  return { g, rot, route, x, y };
+});
+function drawMinis() {
+  miniEls.forEach((m, i) => {
+    m.rot.setAttribute('transform', `rotate(${(-knob[i]).toFixed(1)})`);
+    const used = key && (mode === ME || (mode === HI && i === 3));
+    m.rot.style.opacity = mode === QM ? 0.55 : used || !key ? (picked[i] ? 1 : 0.7) : 0.4;
+    m.route.setAttribute('opacity', mode === QM && key && ROUTES[route][i] !== FLAT ? 0.95 : 0);
+    m.g.setAttribute('aria-valuenow', Math.round(knob[i]));
+    m.g.setAttribute('aria-valuetext', picked[i] ? `pointing ${Math.round(knob[i])} degrees, wall hold out` : 'straight up, wall hold in');
+  });
+}
+
+// ------------------------------------------------------------------ twisting
+function svgPoint(evt) { const p = arc.createSVGPoint(); p.x = evt.clientX; p.y = evt.clientY; return p.matrixTransform(arc.getScreenCTM().inverse()); }
+let drag = null;
+miniEls.forEach((m, i) => {
+  m.g.addEventListener('pointerdown', e => {
+    e.preventDefault(); m.g.focus({ preventScroll: true });
+    const p = svgPoint(e); drag = { i, last: Math.atan2(p.x - m.x, -(p.y - m.y)) * 180 / Math.PI, moved: 0, id: e.pointerId };
+    m.g.setPointerCapture(e.pointerId);
+  });
+  m.g.addEventListener('pointermove', e => {
+    if (!drag || drag.i !== i || drag.id !== e.pointerId) return;
+    const p = svgPoint(e), a = Math.atan2(p.x - m.x, -(p.y - m.y)) * 180 / Math.PI;
+    let d = a - drag.last; if (d > 180) d -= 360; if (d < -180) d += 360;
+    drag.last = a; drag.moved += Math.abs(d);
+    knob[i] = clamp(knob[i] - d, -150, 150);           // screen clockwise = negative, as on the real arc
+  });
+  const end = e => {
+    if (!drag || drag.i !== i) return;
+    if (drag.moved < 4) knob[i] = picked[i] ? 0 : 45;   // a tap sends it back up, or twists it out to 45
+    drag = null;
+  };
+  m.g.addEventListener('pointerup', end); m.g.addEventListener('pointercancel', () => { drag = null; });
+  m.g.addEventListener('keydown', e => {
+    const step = e.shiftKey ? 15 : 5;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') knob[i] = clamp(knob[i] + step, -150, 150);
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') knob[i] = clamp(knob[i] - step, -150, 150);
+    else if (e.key === 'Enter' || e.key === ' ') knob[i] = picked[i] ? 0 : 45;
+    else return;
+    e.preventDefault();
+  });
+});
+
+// ------------------------------------------------------------------ the rim, the key, the readout
+const modeBtns = [0, 1, 2].map(m => document.getElementById('m' + m));
+modeBtns.forEach((b, m) => b.addEventListener('click', () => setMode(m)));
+function setMode(m) {
+  if (m === mode) return;
+  mode = m; if (m === QM) route = Math.floor(Math.random() * ROUTES.length);
+  rimTarget = -STICK_AT[m];
+  modeBtns.forEach((b, k) => b.setAttribute('aria-pressed', k === m));
+  document.getElementById('hint').textContent = key ? HINTS[m] : 'Key off: every hold turns upright and sinks back flat. Put the key back to check in.';
+}
+const keyBtn = document.getElementById('key');
+keyBtn.addEventListener('click', () => setKey(!key));
+function setKey(on) {
+  key = on;
+  keyBtn.setAttribute('aria-pressed', on);
+  keyBtn.textContent = on ? 'Key on · checked in' : 'Key off · wall goes flat';
+  document.getElementById('hint').textContent = on ? HINTS[mode] : 'Key off: every hold turns upright and sinks back flat. Put the key back to check in.';
+}
+const readout = document.getElementById('readout');
+const rows = H.map((h, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<span class="dot" style="background:${COL[i]}"></span><b>${i} ${NAMES[i]}</b><span class="state"></span>`;
+  readout.appendChild(li); return li.querySelector('.state');
+});
+let lastText = [];
+function drawReadout() {
+  H.forEach((h, i) => {
+    const t = h.phase === 'flush' ? (h.waiting ? 'waiting its turn' : 'flat') : h.phase === 'out-going' ? `coming out ${Math.round(22 * h.push)} mm`
+      : h.phase === 'out' ? `out · ${Math.round(h.turn) > 0 ? '+' : ''}${Math.round(h.turn)}°` : h.phase === 'upright' ? 'turning upright' : 'going in';
+    if (t !== lastText[i]) { rows[i].textContent = t; lastText[i] = t; }
+  });
+}
+
+// ------------------------------------------------------------------ run: the arc sends its state every 150 ms, the wall moves every frame
+let sendAt = 0;
+function step(dt) {
+  clock += dt * 1000;
+  updatePicked(); updateWave(clock);
+  if (clock >= sendAt) { applyState(arcState(clock)); sendAt = clock + 150; }
+  wallStep(clock, dt);
+}
+// open on a settled wall (the example route below), not on an empty one
+for (let k = 0; k < 900; k++) step(0.02);
+setMode(ME); setKey(true);
+document.getElementById('hint').textContent = HINTS[0];
+let prev = performance.now();
+function frame(t) {
+  const dt = Math.min(0.05, (t - prev) / 1000); prev = t;
+  step(dt);
+  rimAngle += (rimTarget - rimAngle) * Math.min(1, dt * 8);
+  drawWall(); drawMinis(); drawRim(); drawKey(); drawReadout();
+  requestAnimationFrame(frame);
+}
+drawWall(); drawMinis(); drawRim(); drawKey(); drawReadout();
+requestAnimationFrame(frame);
+</script>
+
+</body></html>

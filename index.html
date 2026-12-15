@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good Company · Final submission</title>
+<meta name="claude:search" content="Final project page for an architectural robotics café called Good Company. Watch the final film, walk through the café in 3D or AR, try the arc panel that drives the climbing wall in three modes, and see each team's real prototype mechanism on video. Warm sand and deep blue page with large videos.">
+<link rel="artifact-thumbnail" href="media/film.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ede3,#16130f);--card:light-dark(#fffaf3,#221d18);--ink:light-dark(#1e1a16,#f1e9de);--mute:light-dark(#6b6157,#b4a89a);--line:light-dark(#e2d6c6,#3a322a);--deep:#1f3a5c;--sand:#d9b98f;--coral:#e8674a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap;padding-block:8px}
+nav b{margin-right:auto;font-weight:700;padding-right:14px;display:flex;align-items:center;gap:8px}
+nav b img{width:36px;height:auto;border-radius:0;background:none}
+.brand{display:inline-flex;align-items:center;gap:14px;background:#f4ede3;border-radius:18px;padding:10px 18px;margin-bottom:22px}
+.brand img{width:auto;background:none;border-radius:0}
+.brand .m{height:64px}.brand .wd{height:40px}
+nav a{text-decoration:none;padding:8px 12px;border-radius:99px;font-size:15px;flex:none}
+nav a:hover,nav a:focus-visible{background:var(--line)}
+header{background:var(--deep);color:#f6efe5;padding:40px 0 56px}
+header h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:0 0 10px;font-weight:700}
+header p{max-width:68ch;margin:0 0 26px;color:#d9d1c6;font-size:17px}
+video,img{display:block;width:100%;border-radius:12px;background:#000}
+img{background:transparent}
+.film video{box-shadow:0 20px 60px #0007}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;color:#cfc5b8;font-size:15px}
+.meta span b{color:#fff;font-weight:600}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--card)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 10px}
+h3{font-size:21px;margin:0 0 6px;line-height:1.25}
+.lead{max-width:70ch;color:var(--mute);margin:0 0 30px;font-size:17px}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--line);margin-bottom:8px}
+.mode{border-radius:14px;padding:20px;color:#fff}
+.mode h3{font-size:24px;letter-spacing:.02em}
+.mode p{margin:4px 0 0;font-size:15.5px;opacity:.95}
+.mode .wall{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff55;font-size:15px}
+.frame{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.frame.big{aspect-ratio:auto;height:min(92vh,980px);min-height:560px}
+.frame.tall{aspect-ratio:9/14;max-height:780px;margin-inline:auto}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame iframe[hidden],.frame .poster[hidden]{display:none}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#111 center/cover no-repeat;display:flex;align-items:flex-end;justify-content:flex-start;font:inherit;color:#fff}
+.poster span{margin:18px;background:var(--coral);padding:12px 20px;border-radius:99px;font-weight:600;font-size:16px}
+.poster:focus-visible span,.poster:hover span{outline:3px solid #fff}
+ul.pts{padding-left:18px;margin:10px 0 0}ul.pts li{margin:4px 0}
+.btn{display:inline-block;margin-top:14px;padding:11px 18px;border-radius:99px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600}
+.day figure img{aspect-ratio:1600/895;object-fit:cover}
+.team{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.team:first-of-type{border-top:0}
+@media(max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+details{margin-top:24px}summary{cursor:pointer;font-weight:600;padding:8px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.gal.sm{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:0 0 20px}
+.ph{padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;aspect-ratio:3/2}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:10px;transition:transform .3s}
+.ph:hover img{transform:scale(1.04)}.ph:focus-visible{outline:3px solid var(--coral)}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1500px);width:100%}
+dialog.lb::backdrop{background:#000d}
+dialog.lb img{max-height:84vh;object-fit:contain;background:transparent}
+dialog.lb p{color:#eee;text-align:center;margin:10px 0 0}
+dialog.lb .x{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:99px;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+dialog.lb .nv{position:fixed;top:50%;width:44px;height:44px;border-radius:99px;border:0;background:#ffffffcc;font-size:22px;cursor:pointer}
+footer{padding:36px 0 48px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<nav><div class="w"><b class="nb"><img src="media/logo-mark.png" alt="" width="36" height="30">Good Company</b><a href="#film">Film</a><a href="#walk">3D / AR café</a><a href="#wall">Climbing wall</a><a href="#model">Café model</a><a href="#teams">Team mechanisms</a></div></nav>
+
+<header id="film"><div class="w film">
+<div class="brand"><img class="m" src="media/logo-mark.png" alt="Good Company logo: two people, linked"><img class="wd" src="media/logo-word.png" alt="good company"></div>
+<h1>Good Company: a café that moves with the people inside it</h1>
+<p>Two remote workers share the same weekly call but never meet. A café in the old town square gets them out of their bubbles: a seat that comes to get you, a table that opens for two, a study booth that slides out of the wall, and a climbing wall you set from a small arc panel.</p>
+<video controls playsinline preload="metadata" poster="media/film.jpg" src="media/film.mp4"></video>
+<div class="meta"><span><b>Final film</b> · 3 min · 1080p</span><span><b>Made with</b> our real prototypes, the other teams' real footage, a 3D set and AI video</span></div>
+</div></header>
+
+<section id="walk"><div class="w">
+<h2>Walk into the café</h2>
+<p class="lead">The whole café as a 3D model you can walk through. Walk up to a piece and it moves: the Tulip table blooms, the booth's table and seats slide out, the arc panel brings a route out on the wall (DOODLE, BONJOUR, STAR). The guided story tour follows the film, and on an iPhone the AR button puts the café on your table.</p>
+<a class="frame" href="https://claude.ai/artifact/RUirBBEwXzTb8E2e5ak12r#walk" target="_blank" rel="noopener" style="display:block"><span class="poster" style="background-image:url(media/walk_thumb.jpg)"><span>Open the 3D café (opens in a new tab)</span></span></a>
+<p style="margin-top:12px;color:var(--mute);font-size:15px">Drag to look, tap the floor or a spot to walk. For AR, open the page on an iPhone and press AR.</p>
+<h3 style="margin-top:44px">The café model in 3D</h3>
+<p style="color:var(--mute);margin:0 0 12px">The 1:33 model turning on its own. Pick a shape to slide the four study rooms, lift the lids to look inside, or drag to turn it.</p>
+<div class="frame big"><button class="poster" id="m3d-go" style="background-image:url(media/model3d.jpg)"><span>Load the 3D model (about 15 MB)</span></button><iframe id="m3d-if" title="Café model in 3D" hidden allow="fullscreen"></iframe></div>
+</div></section>
+
+<section id="wall" class="alt"><div class="w">
+<h2>Our piece: the climbing wall and its arc panel</h2>
+<p class="lead">One wall, two faces. On the café side the holds sit flush with the wall until you check in at the arc panel, a small white arc with four mini holds that copy the four big holds. Turn the rim to pick a mode. On the quiet side of the same wall is the booth.</p>
+<div class="two">
+<figure><video controls playsinline preload="metadata" poster="media/wall_real.jpg" src="media/wall_real.mp4"></video><figcaption>Real prototype: twisting the mini holds on the arc panel, and the wall's holds following.</figcaption></figure>
+<div>
+<h3>How it works</h3>
+<ul class="pts">
+<li>Check in: put your key tag in its pocket on the panel. All four holds wake, still flush.</li>
+<li>Turn the rim to pick DOODLE, BONJOUR or STAR.</li>
+<li>Each hold pushes 22 mm out of the wall, then turns up to 85° to match its mini.</li>
+<li>Point a mini straight up to send its hold home. Lift the key tag and the wall rests.</li>
+</ul>
+<p style="color:var(--mute);font-size:15px;margin-top:14px">Arc panel: ESP32, 4 knobs, key and 3 rim reed switches, sending every 150 ms over ESP-NOW. Wall box: ESP32, PCA9685 driver, 8 MG90S servos (two per hold). A 20,000 mAh power bank in each; no wire between them.</p>
+</div></div>
+
+<h3 style="margin-top:40px">Photos of the wall and the arc panel</h3><div class="gal"><button class="ph" data-cap="The climbing wall, front"><img src="media/photos/DSC06338.jpg" alt="The climbing wall, front" loading="lazy"></button><button class="ph" data-cap="Wave holds pushed out of the wall"><img src="media/photos/DSC06339.jpg" alt="Wave holds pushed out of the wall" loading="lazy"></button><button class="ph" data-cap="Holds turned to new angles"><img src="media/photos/DSC06341.jpg" alt="Holds turned to new angles" loading="lazy"></button><button class="ph" data-cap="Close-up of the moving wave holds"><img src="media/photos/DSC06372.jpg" alt="Close-up of the moving wave holds" loading="lazy"></button><button class="ph" data-cap="The arc panel"><img src="media/photos/DSC06358.jpg" alt="The arc panel" loading="lazy"></button><button class="ph" data-cap="Arc panel from above"><img src="media/photos/DSC06365.jpg" alt="Arc panel from above" loading="lazy"></button><button class="ph" data-cap="Twisting a mini hold on the arc panel"><img src="media/photos/DSC06368.jpg" alt="Twisting a mini hold on the arc panel" loading="lazy"></button><button class="ph" data-cap="The wall box: climbing face on the side"><img src="media/photos/DSC06342.jpg" alt="The wall box: climbing face on the side" loading="lazy"></button><button class="ph" data-cap="Both faces of the wall box"><img src="media/photos/DSC06354.jpg" alt="Both faces of the wall box" loading="lazy"></button><button class="ph" data-cap="Booth side and climbing side together"><img src="media/photos/DSC06385.jpg" alt="Booth side and climbing side together" loading="lazy"></button><button class="ph" data-cap="Climbing face, side view"><img src="media/photos/DSC06386.jpg" alt="Climbing face, side view" loading="lazy"></button></div>
+<h3 style="margin-top:40px">Three modes</h3>
+<div class="three" style="margin-top:12px">
+<div class="mode" style="background:#d8573c"><h3>DOODLE</h3><p>Draw your own route. Twist the four mini holds into any shape you like.</p><div class="wall">The wall: all four holds follow their minis. In the film, Liam twists a big smile onto the wall and climbs it.</div></div>
+<div class="mode" style="background:#1f7f70"><h3>BONJOUR</h3><p>Say hello. Aim the top mini toward the climber next to you.</p><div class="wall">The wall: only the top hold comes out, waves like a hand, then points where you aim it. In the film, Mila says hi and they climb side by side.</div></div>
+<div class="mode" style="background:#6b4fc4"><h3>STAR</h3><p>A stranger's route. No twisting: the panel picks a route for you.</p><div class="wall">The wall: one hold at a time comes out from the bottom up, like someone climbing the route. The film's last shot.</div></div>
+</div>
+
+<div class="two" style="margin-top:40px">
+<div>
+<h3>Try the arc panel</h3>
+<p style="color:var(--mute)">A working copy of the panel. It runs the same logic as the code on the real arc panel and wall box: turn the rim to a mode, twist the minis, and watch the simulated wall answer.</p>
+<details><summary>Full interaction flow (both faces of the wall)</summary><img src="media/flow.jpg" alt="Interaction flow of the wall: the booth on the quiet side, the climbing face with its three modes on the café side" loading="lazy"></details>
+</div>
+<div class="frame tall"><button class="poster" id="wall-go" style="background-image:url(media/wall_real.jpg)"><span>Open the arc panel</span></button><iframe id="wall-if" title="Arc panel simulator" hidden></iframe></div>
+</div>
+</div></section>
+
+<section id="model"><div class="w">
+<h2>The café model and how its shape changes</h2>
+<p class="lead">A 1:33 printed model of the whole café, 48.5 cm across. Three rings from the edge to the centre: meet and work, focus, then rest and gather. The deeper in, the more together. The outer rings stay the same all day; the four study rooms slide, so the centre changes with the people in it.</p>
+<div class="two">
+<figure><video controls playsinline preload="metadata" poster="media/model_real.jpg" src="media/model_real.mp4"></video><figcaption>Real 1:33 model: the study rooms slide in and out around the centre.</figcaption></figure>
+<figure><img src="media/zones.jpg" alt="Zones and key functions plan of the café" loading="lazy"><figcaption>Zones and key functions. Colour means activity.</figcaption></figure>
+</div>
+<h3 style="margin-top:40px">Photos of the printed model</h3><div class="gal"><button class="ph" data-cap="The whole 1:33 café model"><img src="media/photos/DSC06290.jpg" alt="The whole 1:33 café model" loading="lazy"></button><button class="ph" data-cap="From above: three rings"><img src="media/photos/DSC06318.jpg" alt="From above: three rings" loading="lazy"></button><button class="ph" data-cap="Sliding a study room"><img src="media/photos/DSC06319.jpg" alt="Sliding a study room" loading="lazy"></button><button class="ph" data-cap="The model on its round floor"><img src="media/photos/DSC06286.jpg" alt="The model on its round floor" loading="lazy"></button><button class="ph" data-cap="Top view"><img src="media/photos/DSC06298.jpg" alt="Top view" loading="lazy"></button><button class="ph" data-cap="Pod roof and the net"><img src="media/photos/DSC06300.jpg" alt="Pod roof and the net" loading="lazy"></button><button class="ph" data-cap="People at a table, egg chairs behind"><img src="media/photos/DSC06301.jpg" alt="People at a table, egg chairs behind" loading="lazy"></button><button class="ph" data-cap="Egg chairs"><img src="media/photos/DSC06303.jpg" alt="Egg chairs" loading="lazy"></button><button class="ph" data-cap="Stairs up to the roofs"><img src="media/photos/DSC06305.jpg" alt="Stairs up to the roofs" loading="lazy"></button><button class="ph" data-cap="Slide and stairs from above"><img src="media/photos/DSC06306.jpg" alt="Slide and stairs from above" loading="lazy"></button><button class="ph" data-cap="A study room with its folding joint"><img src="media/photos/DSC06307.jpg" alt="A study room with its folding joint" loading="lazy"></button><button class="ph" data-cap="Walking past a study room"><img src="media/photos/DSC06311.jpg" alt="Walking past a study room" loading="lazy"></button><button class="ph" data-cap="Inside a study room"><img src="media/photos/DSC06322.jpg" alt="Inside a study room" loading="lazy"></button><button class="ph" data-cap="The outer ring"><img src="media/photos/DSC06325.jpg" alt="The outer ring" loading="lazy"></button><button class="ph" data-cap="Resting on a room roof by the net"><img src="media/photos/DSC06328.jpg" alt="Resting on a room roof by the net" loading="lazy"></button><button class="ph" data-cap="Lounge seats"><img src="media/photos/DSC06329.jpg" alt="Lounge seats" loading="lazy"></button><button class="ph" data-cap="The round pouf"><img src="media/photos/DSC06330.jpg" alt="The round pouf" loading="lazy"></button><button class="ph" data-cap="Splitting the pouf"><img src="media/photos/DSC06331.jpg" alt="Splitting the pouf" loading="lazy"></button><button class="ph" data-cap="Pouf split into seats"><img src="media/photos/DSC06332.jpg" alt="Pouf split into seats" loading="lazy"></button><button class="ph" data-cap="People across the café"><img src="media/photos/DSC06333.jpg" alt="People across the café" loading="lazy"></button><button class="ph" data-cap="Going up the stairs"><img src="media/photos/DSC06336.jpg" alt="Going up the stairs" loading="lazy"></button></div>
+<h3 style="margin-top:40px">One day, three shapes</h3>
+<div class="three day" style="margin-top:12px">
+<figure><img src="media/day1.jpg" alt="Morning: study rooms slid in" loading="lazy"><figcaption><b>Morning · study time.</b> The four study rooms slide in toward the centre, so the outer ring is wide and calm for work.</figcaption></figure>
+<figure><img src="media/day2.jpg" alt="Noon: study rooms slid out, one big circle" loading="lazy"><figcaption><b>Noon · lunch together.</b> The rooms slide out and the centre opens up: everyone eats round one big circle.</figcaption></figure>
+<figure><img src="media/day3.jpg" alt="Evening: rooms all the way out, centre as a stage" loading="lazy"><figcaption><b>Evening · a small stage.</b> The rooms slide all the way out; the centre becomes a stage and people watch from their roofs.</figcaption></figure>
+</div>
+<details><summary>Section drawings: how the centre changes (net, seats, room walls, light)</summary><img src="media/centre.jpg" alt="The centre changes with its people: morning, noon and evening sections" loading="lazy"></details>
+</div></section>
+
+<section id="teams" class="alt"><div class="w">
+<h2>Each team's mechanism, on video</h2>
+<p class="lead">Every piece in the café is a real working prototype built by one team. These are the real videos.</p>
+
+<div class="team">
+<video controls playsinline preload="metadata" poster="media/wall_real.jpg" src="media/wall_real.mp4"></video>
+<div><span class="tag">Our team</span><h3>Climbing wall + arc panel</h3><p>Turn the arc panel's rim to pick a mode and twist the mini holds; the wall's holds push out and turn to match. Everything starts flush with the wall.</p><a class="btn" href="#wall">The three modes</a></div>
+</div>
+
+<div class="team">
+<video controls playsinline preload="metadata" poster="media/booth_real.jpg" src="media/booth_real.mp4"></video>
+<div><span class="tag">Study room team</span><h3>Booth</h3><p>On the quiet side of the wall. It looks flat until you walk up: an ultrasonic sensor sees you and the table and two stools slide straight out of the wall (stools 5 cm, table 7 cm). Get up and they slide back in, flush again.</p><p style="color:var(--mute);font-size:15px">HC-SR04 sensor, Arduino Nano, 3 MG90S servos with crank arms on printed sleeves.</p></div>
+</div>
+<div class="gal sm"><button class="ph" data-cap="The booth side of the wall"><img src="media/photos/DSC06343.jpg" alt="The booth side of the wall" loading="lazy"></button><button class="ph" data-cap="Booth closed: sensor and lamp"><img src="media/photos/DSC06346.jpg" alt="Booth closed: sensor and lamp" loading="lazy"></button><button class="ph" data-cap="The shelf above the booth"><img src="media/photos/DSC06348.jpg" alt="The shelf above the booth" loading="lazy"></button><button class="ph" data-cap="Shelf and lamp"><img src="media/photos/DSC06381.jpg" alt="Shelf and lamp" loading="lazy"></button><button class="ph" data-cap="Booth face and wall face side by side"><img src="media/photos/DSC06351.jpg" alt="Booth face and wall face side by side" loading="lazy"></button></div>
+
+<div class="team">
+<video controls playsinline preload="metadata" poster="media/tulip_geode.jpg" src="media/tulip_geode.mp4"></video>
+<div><span class="tag">Table and seat teams</span><h3>Tulip table + Geode seats</h3><p>Each Geode seat pulses its own colour to invite someone to come over. When two people sit, both seats turn one shared warm orange and the Tulip senses it: its folded petals open into a face-to-face table for two. After a while the bubble in the middle rises and changes colour, a cue for a break. Press it and the Tulip folds closed. Sit together, rise together.</p></div>
+</div>
+</div></section>
+
+<dialog class="lb" id="lb"><button class="x" aria-label="Close">×</button><button class="nv" id="lbp" style="left:12px" aria-label="Previous photo">‹</button><button class="nv" id="lbn" style="right:12px" aria-label="Next photo">›</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<footer><div class="w" style="display:flex;align-items:center;gap:10px"><img src="media/logo-mark.png" alt="" style="width:34px;background:none;border-radius:0">Good Company · Architectural Robotics, final project · December 2026</div></footer>
+
+<script>
+{
+const load=(b,f,src)=>{const B=document.getElementById(b),F=document.getElementById(f);if(!B||!F)return;B.addEventListener('click',()=>{F.src=src;F.hidden=false;B.hidden=true;try{F.focus()}catch(e){}})};
+
+load('wall-go','wall-if','ourwall.html');
+load('m3d-go','m3d-if','modelview.html');
+const vids=[...document.querySelectorAll('video')];
+vids.forEach(v=>v.addEventListener('play',()=>vids.forEach(o=>{if(o!==v)o.pause()})));
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+const phs=[...document.querySelectorAll('.ph')];let cur=0;
+const show=i=>{cur=(i+phs.length)%phs.length;const b=phs[cur];lbi.src=b.querySelector('img').src;lbi.alt=b.dataset.cap;lbc.textContent=b.dataset.cap};
+phs.forEach((b,i)=>b.addEventListener('click',()=>{show(i);try{lb.showModal()}catch(e){lb.setAttribute('open','')}}));
+lb.querySelector('.x').addEventListener('click',()=>lb.close());
+document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
+document.getElementById('lbn').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+}
+</script>
+</body>
+</html>
