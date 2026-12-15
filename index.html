@@ -27,6 +27,12 @@ nav b img{width:36px;height:auto;border-radius:0;background:none}
 nav a{text-decoration:none;padding:8px 12px;border-radius:99px;font-size:15px;flex:none}
 nav a:hover,nav a:focus-visible{background:var(--line)}
 header{background:var(--deep);color:#f6efe5;padding:40px 0 56px}
+.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f0a27e;margin:20px 0 6px;font-weight:600}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:4px 0 26px}
+.rings>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:14px 16px}
+.rings b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+header .rings p{margin:0;font-size:15px;line-height:1.5;color:#d9d1c6}
+header p.tagl{color:#fff;font-weight:600;font-size:18px}
 header h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:0 0 10px;font-weight:700}
 header p{max-width:68ch;margin:0 0 26px;color:#d9d1c6;font-size:17px}
 video,img{display:block;width:100%;border-radius:12px;background:#000}
@@ -80,12 +86,23 @@ footer{padding:36px 0 48px;color:var(--mute);font-size:15px}
 </style>
 </head>
 <body>
-<nav><div class="w"><b class="nb"><img src="media/logo-mark.png" alt="" width="36" height="30">Good Company</b><a href="#film">Film</a><a href="#walk">3D / AR café</a><a href="#wall">Climbing wall</a><a href="#model">Café model</a><a href="#teams">Team mechanisms</a></div></nav>
+<nav><div class="w"><b class="nb"><img src="media/logo-mark.png" alt="" width="36" height="30">Good Company</b><a href="#film">Film</a><a href="#walk">3D / AR café</a><a href="#model">Café model</a><a href="#teams">Team mechanisms</a></div></nav>
 
 <header id="film"><div class="w film">
 <div class="brand"><img class="m" src="media/logo-mark.png" alt="Good Company logo: two people, linked"><img class="wd" src="media/logo-word.png" alt="good company"></div>
 <h1>Good Company: a café that moves with the people inside it</h1>
-<p>Two remote workers share the same weekly call but never meet. A café in the old town square gets them out of their bubbles: a seat that comes to get you, a table that opens for two, a study booth that slides out of the wall, and a climbing wall you set from a small arc panel.</p>
+<div class="kick">Abstract</div>
+<p>Most people in this neighbourhood now work from home. They see each other on video calls every week, yet spend the day alone. Good Company is a study café on the old town square, a short walk from home, where the space itself takes the first step: furniture that notices you, invites you over and changes with what people are doing.</p>
+<p>The café is laid out in rings, from open, to quiet, to together. The deeper you go, the more together it gets, and everyone goes only as far as they are ready.</p>
+<div class="rings">
+<div><b>Outer ring · meet and work</b><p>Tulip tables and Geode seats. A seat glows to invite you over; when two people sit, the table opens into a table for two.</p></div>
+<div><b>Study rooms · focus</b><p>Four quiet rooms. Walk up to the booth and its table and seats slide out of the wall.</p></div>
+<div><b>Climbing wall · a break that meets people</b><p>Our wall on the rooms' outer face. An arc panel with three modes, DOODLE, BONJOUR and STAR, sets the route.</p></div>
+<div><b>Centre and roofs · together</b><p>A net to lie on, the room roofs and a slide back down. Through the day the rooms swing open: study time, lunch round one circle, a small stage.</p></div>
+</div>
+<p class="tagl">Spaces that move with the people inside them. For cafés, libraries, coworking spaces and offices.</p>
+<div class="kick">The film</div>
+<p>Two remote workers share the same weekly call but never meet. The café gets them out of their bubbles: a seat that comes to get you, a table that opens for two, a study booth that slides out of the wall, and a climbing wall you set from a small arc panel.</p>
 <video controls playsinline preload="metadata" poster="media/film.jpg" src="media/film.mp4"></video>
 <div class="meta"><span><b>Final film</b> · 3 min · 1080p</span><span><b>Made with</b> our real prototypes, the other teams' real footage, a 3D set and AI video</span></div>
 </div></header>
@@ -98,40 +115,6 @@ footer{padding:36px 0 48px;color:var(--mute);font-size:15px}
 <h3 style="margin-top:44px">The café model in 3D</h3>
 <p style="color:var(--mute);margin:0 0 12px">The 1:33 model turning on its own. Pick a shape to slide the four study rooms, lift the lids to look inside, or drag to turn it.</p>
 <div class="frame big"><button class="poster" id="m3d-go" style="background-image:url(media/model3d.jpg)"><span>Load the 3D model (about 15 MB)</span></button><iframe id="m3d-if" title="Café model in 3D" hidden allow="fullscreen"></iframe></div>
-</div></section>
-
-<section id="wall" class="alt"><div class="w">
-<h2>Our piece: the climbing wall and its arc panel</h2>
-<p class="lead">One wall, two faces. On the café side the holds sit flush with the wall until you check in at the arc panel, a small white arc with four mini holds that copy the four big holds. Turn the rim to pick a mode. On the quiet side of the same wall is the booth.</p>
-<div class="two">
-<figure><video controls playsinline preload="metadata" poster="media/wall_real.jpg" src="media/wall_real.mp4"></video><figcaption>Real prototype: twisting the mini holds on the arc panel, and the wall's holds following.</figcaption></figure>
-<div>
-<h3>How it works</h3>
-<ul class="pts">
-<li>Check in: put your key tag in its pocket on the panel. All four holds wake, still flush.</li>
-<li>Turn the rim to pick DOODLE, BONJOUR or STAR.</li>
-<li>Each hold pushes 22 mm out of the wall, then turns up to 85° to match its mini.</li>
-<li>Point a mini straight up to send its hold home. Lift the key tag and the wall rests.</li>
-</ul>
-<p style="color:var(--mute);font-size:15px;margin-top:14px">Arc panel: ESP32, 4 knobs, key and 3 rim reed switches, sending every 150 ms over ESP-NOW. Wall box: ESP32, PCA9685 driver, 8 MG90S servos (two per hold). A 20,000 mAh power bank in each; no wire between them.</p>
-</div></div>
-
-<h3 style="margin-top:40px">Photos of the wall and the arc panel</h3><div class="gal"><button class="ph" data-cap="The climbing wall, front"><img src="media/photos/DSC06338.jpg" alt="The climbing wall, front" loading="lazy"></button><button class="ph" data-cap="Wave holds pushed out of the wall"><img src="media/photos/DSC06339.jpg" alt="Wave holds pushed out of the wall" loading="lazy"></button><button class="ph" data-cap="Holds turned to new angles"><img src="media/photos/DSC06341.jpg" alt="Holds turned to new angles" loading="lazy"></button><button class="ph" data-cap="Close-up of the moving wave holds"><img src="media/photos/DSC06372.jpg" alt="Close-up of the moving wave holds" loading="lazy"></button><button class="ph" data-cap="The arc panel"><img src="media/photos/DSC06358.jpg" alt="The arc panel" loading="lazy"></button><button class="ph" data-cap="Arc panel from above"><img src="media/photos/DSC06365.jpg" alt="Arc panel from above" loading="lazy"></button><button class="ph" data-cap="Twisting a mini hold on the arc panel"><img src="media/photos/DSC06368.jpg" alt="Twisting a mini hold on the arc panel" loading="lazy"></button><button class="ph" data-cap="The wall box: climbing face on the side"><img src="media/photos/DSC06342.jpg" alt="The wall box: climbing face on the side" loading="lazy"></button><button class="ph" data-cap="Both faces of the wall box"><img src="media/photos/DSC06354.jpg" alt="Both faces of the wall box" loading="lazy"></button><button class="ph" data-cap="Booth side and climbing side together"><img src="media/photos/DSC06385.jpg" alt="Booth side and climbing side together" loading="lazy"></button><button class="ph" data-cap="Climbing face, side view"><img src="media/photos/DSC06386.jpg" alt="Climbing face, side view" loading="lazy"></button></div>
-<h3 style="margin-top:40px">Three modes</h3>
-<div class="three" style="margin-top:12px">
-<div class="mode" style="background:#d8573c"><h3>DOODLE</h3><p>Draw your own route. Twist the four mini holds into any shape you like.</p><div class="wall">The wall: all four holds follow their minis. In the film, Liam twists a big smile onto the wall and climbs it.</div></div>
-<div class="mode" style="background:#1f7f70"><h3>BONJOUR</h3><p>Say hello. Aim the top mini toward the climber next to you.</p><div class="wall">The wall: only the top hold comes out, waves like a hand, then points where you aim it. In the film, Mila says hi and they climb side by side.</div></div>
-<div class="mode" style="background:#6b4fc4"><h3>STAR</h3><p>A stranger's route. No twisting: the panel picks a route for you.</p><div class="wall">The wall: one hold at a time comes out from the bottom up, like someone climbing the route. The film's last shot.</div></div>
-</div>
-
-<div class="two" style="margin-top:40px">
-<div>
-<h3>Try the arc panel</h3>
-<p style="color:var(--mute)">A working copy of the panel. It runs the same logic as the code on the real arc panel and wall box: turn the rim to a mode, twist the minis, and watch the simulated wall answer.</p>
-<details><summary>Full interaction flow (both faces of the wall)</summary><img src="media/flow.jpg" alt="Interaction flow of the wall: the booth on the quiet side, the climbing face with its three modes on the café side" loading="lazy"></details>
-</div>
-<div class="frame tall"><button class="poster" id="wall-go" style="background-image:url(media/wall_real.jpg)"><span>Open the arc panel</span></button><iframe id="wall-if" title="Arc panel simulator" hidden></iframe></div>
-</div>
 </div></section>
 
 <section id="model"><div class="w">
@@ -157,7 +140,20 @@ footer{padding:36px 0 48px;color:var(--mute);font-size:15px}
 
 <div class="team">
 <video controls playsinline preload="metadata" poster="media/wall_real.jpg" src="media/wall_real.mp4"></video>
-<div><span class="tag">Our team</span><h3>Climbing wall + arc panel</h3><p>Turn the arc panel's rim to pick a mode and twist the mini holds; the wall's holds push out and turn to match. Everything starts flush with the wall.</p><a class="btn" href="#wall">The three modes</a></div>
+<div><span class="tag">Our team</span><h3>Climbing wall + arc panel</h3><p>One wall, two faces: the climbing face on the café side, the booth on the quiet side. Slide your key card into the arc panel, turn its rim to pick a mode, and twist the four mini holds: each big hold pushes 22 mm out of the wall and turns up to 85° to match. Point a mini straight up to send its hold home.</p><p style="color:var(--mute);font-size:15px">Arc panel: ESP32, 4 knobs, key card and 3 rim reed switches, sending every 150 ms over ESP-NOW. Wall box: ESP32, PCA9685 driver, 8 MG90S servos (two per hold). A 20,000 mAh power bank in each; no wire between them.</p></div>
+</div>
+<div class="three" style="margin-top:18px">
+<div class="mode" style="background:#d8573c"><h3>DOODLE</h3><p>Draw your own route. Twist the four mini holds into any shape you like.</p><div class="wall">The wall: all four holds follow their minis. In the film, Liam twists a big smile onto the wall and climbs it.</div></div>
+<div class="mode" style="background:#1f7f70"><h3>BONJOUR</h3><p>Say hello. Aim the top mini toward the climber next to you.</p><div class="wall">The wall: only the top hold comes out, waves like a hand, then points where you aim it. In the film, Mila says hi and they climb side by side.</div></div>
+<div class="mode" style="background:#6b4fc4"><h3>STAR</h3><p>A stranger's route. No twisting: the panel picks a route for you.</p><div class="wall">The wall: one hold at a time comes out from the bottom up, like someone climbing the route. The film's last shot.</div></div>
+</div>
+<div class="gal sm"><button class="ph" data-cap="The climbing wall, front"><img src="media/photos/DSC06338.jpg" alt="The climbing wall, front" loading="lazy"></button><button class="ph" data-cap="Wave holds pushed out of the wall"><img src="media/photos/DSC06339.jpg" alt="Wave holds pushed out of the wall" loading="lazy"></button><button class="ph" data-cap="Holds turned to new angles"><img src="media/photos/DSC06341.jpg" alt="Holds turned to new angles" loading="lazy"></button><button class="ph" data-cap="Close-up of the moving wave holds"><img src="media/photos/DSC06372.jpg" alt="Close-up of the moving wave holds" loading="lazy"></button><button class="ph" data-cap="The arc panel"><img src="media/photos/DSC06358.jpg" alt="The arc panel" loading="lazy"></button><button class="ph" data-cap="Arc panel from above"><img src="media/photos/DSC06365.jpg" alt="Arc panel from above" loading="lazy"></button><button class="ph" data-cap="Twisting a mini hold on the arc panel"><img src="media/photos/DSC06368.jpg" alt="Twisting a mini hold on the arc panel" loading="lazy"></button><button class="ph" data-cap="The wall box: climbing face on the side"><img src="media/photos/DSC06342.jpg" alt="The wall box: climbing face on the side" loading="lazy"></button><button class="ph" data-cap="Both faces of the wall box"><img src="media/photos/DSC06354.jpg" alt="Both faces of the wall box" loading="lazy"></button><button class="ph" data-cap="Booth side and climbing side together"><img src="media/photos/DSC06385.jpg" alt="Booth side and climbing side together" loading="lazy"></button><button class="ph" data-cap="Climbing face, side view"><img src="media/photos/DSC06386.jpg" alt="Climbing face, side view" loading="lazy"></button></div>
+<div class="two" style="margin-top:24px">
+<div>
+<h3>Try the arc panel</h3>
+<p style="color:var(--mute)">A working copy of the panel. It runs the same logic as the code on the real arc panel and wall box: turn the rim to a mode, twist the minis, and watch the simulated wall answer.</p>
+</div>
+<div class="frame tall"><button class="poster" id="wall-go" style="background-image:url(media/wall_real.jpg)"><span>Open the arc panel</span></button><iframe id="wall-if" title="Arc panel simulator" hidden></iframe></div>
 </div>
 
 <div class="team">

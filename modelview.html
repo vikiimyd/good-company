@@ -185,7 +185,7 @@ a { color: var(--accent); }
 
 <style id="viewonly">
 header .sub,.meta,.colpanel,.asm-open,.asm-cap,.controls>.box:nth-child(2),.wrap>h2,.wrap>.lead,.wrap>.how,.wrap>.tbl,.wrap>.note,.wrap>.shapes,.wrap>.msgs,.wrap>.asm,
-[data-view=tracks],[data-view=joint],[data-view=hooks],[data-view=layers],#t-xray,#t-layers,#t-labels{display:none!important}
+[data-view=tracks],[data-view=middle],[data-view=joint],[data-view=hooks],[data-view=layers],#t-xray,#t-layers,#t-labels{display:none!important}
 .stagerow{grid-template-columns:minmax(0,1fr)!important}
 .wrap>header,.controls .slider,.controls .say{display:none!important}
 .stage{height:max(360px,calc(100vh - 200px))!important}
@@ -576,10 +576,11 @@ window.V1_GLB = "Z2xURgIAAADg0acAZFMaAEpTT057InNjZW5lIjowLCJzY2VuZXMiOlt7Im5vZGV
     { key: 'people', name: 'People', what: `${R.N_ROOF_PPL + R.N_OUT_PPL + 1} round 3D people (${R.N_ROOF_PPL} on roofs, ${R.N_OUT_PPL} on the floor, 1 on the net)`, set: PLA, def: 'Sakura pink' }];
   let pick = {};
   const REF_DEFAULT = { room1: 'Silk blue', room2: 'Silk blue', room3: 'Silk blue', room4: 'Silk blue', slide: 'Clear blue', steel: 'Clear blue', softmat: 'Pale yellow', tpu: 'Pale yellow', net: 'Pale yellow', floor: 'White', peg: 'White', outer: 'White', accent: 'Lime', plants: 'Lime', diyatop: 'Silk blue', diyastool: 'Lime', eggchair: 'Lime', boulder: 'Silk blue', boulderholds: 'White', dog: 'White', people: 'Sakura pink' }, REF_LIME = { room1: 'Lime', room2: 'Lime', room3: 'Lime', room4: 'Lime', slide: 'Clear blue', steel: 'Clear blue', softmat: 'Pale yellow', tpu: 'Pale yellow', net: 'Pale yellow', floor: 'White', peg: 'White', outer: 'White', accent: 'Mint', plants: 'Lime', diyatop: 'Lime', diyastool: 'Mint', eggchair: 'Mint', boulder: 'Lime', boulderholds: 'White', dog: 'White', people: 'Sakura pink' }, REF_OLD = { room1: 'Powder blue', room2: 'Powder blue', room3: 'Powder blue', room4: 'Powder blue', slide: 'Cool white', steel: 'Cool white', softmat: 'Pale blue', tpu: 'Pale blue', net: 'Pale blue', floor: 'Cool white', peg: 'Cool white', outer: 'Cool white', accent: 'Cornflower', plants: 'Cool white', diyatop: 'Powder blue', diyastool: 'Cornflower', eggchair: 'Cornflower', boulder: 'Powder blue', boulderholds: 'Cool white', dog: 'Cool white', people: 'Sakura pink' };   // viki 11-24: her first colour ref is the starting palette
-  function loadPick() { pick = {}; SLOTS.forEach(s => pick[s.key] = s.def); for (const k in REF_DEFAULT) { const s = SLOTS.find(x => x.key === k); if (s && s.set.some(c => c[0] === REF_DEFAULT[k])) pick[k] = REF_DEFAULT[k]; } try { const v = JSON.parse(localStorage.getItem('v5f-colours') || '{}'); for (const k in v) { const s = SLOTS.find(x => x.key === k); if (s && s.set.some(c => c[0] === v[k])) pick[k] = v[k]; } } catch (e) {} lockPrinted(); }
+  const LIGHT_PAL = { room1: 'Sky blue', room2: 'Orange', room3: 'Grass green', room4: 'Sunflower', outer: 'Paper white', accent: 'Lemon yellow', plants: 'Apple green', diyastool: 'Lemon yellow', eggchair: 'Tangerine', boulder: 'Lavender', boulderholds: 'Orange', dog: 'Desert tan', people: 'Sakura pink', diya1: 'Paper white', diya2: 'Paper white', diya3: 'Paper white' };   // viki 12-16: lively colours, one per room; Tulip tables white like the real one
+  function loadPick() { pick = {}; SLOTS.forEach(s => pick[s.key] = s.def); for (const k in LIGHT_PAL) { const s = SLOTS.find(x => x.key === k); if (s && s.set.some(c => c[0] === LIGHT_PAL[k])) pick[k] = LIGHT_PAL[k]; } try { const v = JSON.parse(localStorage.getItem('mv-light-colours') || '{}'); for (const k in v) { const s = SLOTS.find(x => x.key === k); if (s && s.set.some(c => c[0] === v[k])) pick[k] = v[k]; } } catch (e) {} lockPrinted(); }
   const PRINTED = { floor: 'White', slide: 'Clear blue', steel: 'Clear blue', tpu: 'Pale yellow', net: 'Pale yellow' };   // viki 11-24 22:44: already printed, colour fixed
   function lockPrinted() { for (const k in PRINTED) pick[k] = PRINTED[k]; }
-  function savePick() { lockPrinted(); try { localStorage.setItem('v5f-colours', JSON.stringify(pick)); } catch (e) {} }
+  function savePick() { lockPrinted(); try { localStorage.setItem('mv-light-colours', JSON.stringify(pick)); } catch (e) {} }
   const hexOf = key => { const s = SLOTS.find(x => x.key === key); const f = s.set.find(c => c[0] === pick[key]) || s.set[0]; return f[1]; };
   loadPick();
 
@@ -705,7 +706,7 @@ window.V1_GLB = "Z2xURgIAAADg0acAZFMaAEpTT057InNjZW5lIjowLCJzY2VuZXMiOlt7Im5vZGV
     if (cm) { const m = cur ? cur.mean : []; cm.hidden = !m.length;
       cm.innerHTML = (cur && cur.paper ? '<span><b>' + cur.name + '</b></span>' : '') + m.map(([hx, t]) => '<span><i style="background:' + hx + '"></i>' + t + '</span>').join('') + (m.length ? '<span>Bloom tables and chairs keep their teams own colours.</span>' : ''); }
   }
-  $('#t-reset').addEventListener('click', () => { try { localStorage.removeItem('v5f-colours'); } catch (e) {} loadPick(); renderRack(); renderList(); renderMsgs(); applyColours(); });
+  $('#t-reset').addEventListener('click', () => { try { localStorage.removeItem('mv-light-colours'); } catch (e) {} loadPick(); renderRack(); renderList(); renderMsgs(); applyColours(); });
 
   // ---------------------------------------------------------------- 3D
   function fail(msg) { loading.textContent = msg; }
@@ -784,9 +785,10 @@ window.V1_GLB = "Z2xURgIAAADg0acAZFMaAEpTT057InNjZW5lIjowLCJzY2VuZXMiOlt7Im5vZGV
         DIYA_A.forEach((b, k) => { const d = Math.abs(((a - b) % 360 + 540) % 360 - 180); if (d < bd) { bd = d; best = k; } });
         bins[best].push(idx[t], idx[t + 1], idx[t + 2]);
       }
+      if (o.material === MAT.diyatop) window.__tables = bins.map(b => { let sx = 0, sy = 0; const n = b.length; for (const i of b) { sx += pos.getX(i); sy += pos.getY(i); } const cx = sx / n, cy = sy / n; let r = 0; for (const i of b) r = Math.max(r, Math.hypot(pos.getX(i) - cx, pos.getY(i) - cy)); return { x: cx, y: cy, r }; });
       g.setIndex(bins[0].concat(bins[1], bins[2])); g.clearGroups();
       let s0 = 0; bins.forEach((b, k) => { g.addGroup(s0, b.length, k); s0 += b.length; });
-      o.material = [MAT.diya1, MAT.diya2, MAT.diya3]; o.userData.mat0 = o.material; n++;
+      if (o.material === MAT.diyapole) { const st = printed('#34302C', 0.6, null); o.material = [st, st, st]; } else o.material = [MAT.diya1, MAT.diya2, MAT.diya3]; o.userData.mat0 = o.material; n++;
     });
     if (n) diyaDone = true;
   }
@@ -951,10 +953,45 @@ window.V1_GLB = "Z2xURgIAAADg0acAZFMaAEpTT057InNjZW5lIjowLCJzY2VuZXMiOlt7Im5vZGV
     netMesh = new THREE.InstancedMesh(g, MAT.net, net.edges.length); netMesh.castShadow = true; cafe.add(netMesh);
   }
   const chairs = [], holdObjs = []; let slideG = null, slideTop = [], netPpl = null, outerG = null, outerPpl = null;
-  function buildChairs() {        // the chair team's chairs: their model at 1:30, standing loose on the floor in the middle
-    const C = window.V3_CHAIR; if (!C) return;
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(C.tri), 3)); g.computeVertexNormals();
-    for (const [x, y, rot] of C.at) { const m = new THREE.Mesh(g, MAT.chair); m.position.set(x, y, -(R.CHAIR_POCKET || 0)); m.rotation.z = rot * Math.PI / 180; m.castShadow = true; m.receiveShadow = true; cafe.add(m); chairs.push(m); }
+  function buildChairs() {}        // viki 12-16: the chair team's chairs leave the middle; the seats are Geodes by the Tulip tables (placeGeodes)
+  let geodesPlaced = false;
+  function geodeGeo() {        // faceted plywood stool like the real Geode: hexagon top, hexagon foot turned 30 deg, two glowing panels
+    const Rt = 10.5, Rb = 9, H = 18, P = [], G = [];
+    const T = k => { const a = (k % 6) * Math.PI / 3; return [Rt * Math.cos(a), Rt * Math.sin(a), H]; }, B = k => { const a = ((k % 6) + 0.5) * Math.PI / 3; return [Rb * Math.cos(a), Rb * Math.sin(a), 0]; };
+    const tri = (a, b, c, glow) => { P.push(...a, ...b, ...c); G.push(glow ? 1 : 0); };
+    for (let i = 0; i < 6; i++) { const gl = i === 0 || i === 3; tri(T(i), B(i), T(i + 1), gl); tri(B(i), B(i + 1), T(i + 1), gl); }
+    for (let i = 0; i < 6; i++) tri([0, 0, H], T(i), T(i + 1), false);
+    // sort into two groups: plywood, glow
+    const ply = [], glo = []; G.forEach((g, k) => (g ? glo : ply).push(...P.slice(9 * k, 9 * k + 9)));
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ply.concat(glo)), 3)); g.computeVertexNormals();
+    g.addGroup(0, ply.length / 3, 0); g.addGroup(ply.length / 3, glo.length / 3, 1); return g;
+  }
+  function placeGeodes() {
+    const T = window.__tables; if (!T) return;
+    let stool = null; scene.traverse(o => { if (o.isMesh && o.material === MAT.diyastool) stool = o; });
+    const spots = [];
+    if (stool) {      // the 12 stools: group their triangles into stools, one Geode stands where each stool was
+      const pos = stool.geometry.attributes.position, idx = stool.geometry.index ? stool.geometry.index.array : null, n = idx ? idx.length : pos.count;
+      const cl = [];
+      for (let t = 0; t < n; t += 3) { let x = 0, y = 0; for (let q = 0; q < 3; q++) { const v = idx ? idx[t + q] : t + q; x += pos.getX(v) / 3; y += pos.getY(v) / 3; }
+        let c = cl.find(c => Math.hypot(c.x / c.n - x, c.y / c.n - y) < 11); if (!c) { c = { x: 0, y: 0, n: 0 }; cl.push(c); } c.x += x; c.y += y; c.n++; }
+      cl.filter(c => c.n > 6).forEach(c => spots.push([c.x / c.n, c.y / c.n]));
+      MAT.diyastool.visible = false;
+    }
+    if (!spots.length) T.forEach(c => [0, 1, 2].forEach(k => { const a = k * 2.1; spots.push([c.x + Math.cos(a) * (c.r + 14), c.y + Math.sin(a) * (c.r + 14)]); }));
+    const geo = geodeGeo(), edge = new THREE.EdgesGeometry(geo, 20), lineM = new THREE.LineBasicMaterial({ color: lin('#2E2620') }), halo = new THREE.CircleGeometry(17, 40);
+    const ply = new THREE.MeshStandardMaterial({ color: lin('#D9C49E'), roughness: 0.8, metalness: 0 });
+    window.__geodeN = spots.length;
+    spots.forEach(([x, y], k) => {
+      let ti = 0, bd = 1e9; T.forEach((c, i) => { const d = Math.hypot(c.x - x, c.y - y); if (d < bd) { bd = d; ti = i; } });
+      const c = T[ti], col = ti === 1 ? (k % 2 ? '#47C27A' : '#E0559A') : '#FF7A2E';   // the bud table: each seat its own colour; the open tables: shared orange
+      const glow = new THREE.MeshStandardMaterial({ color: lin(col), emissive: lin(col), emissiveIntensity: 1.15, roughness: 0.5, metalness: 0 });
+      const m = new THREE.Mesh(geo, [ply, glow]); m.userData.mat0 = m.material; m.position.set(x, y, 0); m.rotation.z = Math.atan2(y - c.y, x - c.x) - Math.PI / 6; m.castShadow = true; m.receiveShadow = true;
+      m.add(new THREE.LineSegments(edge, lineM));
+      const h = new THREE.Mesh(halo, new THREE.MeshBasicMaterial({ color: lin(col), transparent: true, opacity: 0.32, depthWrite: false })); h.position.z = 0.7; m.add(h);
+      cafe.add(m); chairs.push(m); m.visible = chairsOn();
+    });
+    geodesPlaced = true;
   }
   const chairsOn = () => $('#t-chairs').getAttribute('aria-pressed') === 'true';
   const loops = [];
@@ -1247,6 +1284,7 @@ window.V1_GLB = "Z2xURgIAAADg0acAZFMaAEpTT057InNjZW5lIjowLCJzY2VuZXMiOlt7Im5vZGV
     if (fly) { fly.s = Math.min(1, fly.s + dt / 0.9); const e = fly.s * fly.s * (3 - 2 * fly.s); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.s >= 1) fly = null; }
     controls.update(); if (cafe && !pplDone) colourPeople();
     if (cafe && !diyaDone) splitDiya();
+    if (cafe && diyaDone && !geodesPlaced) placeGeodes();
     if (cafe && !matsDone) fuseMats();
     renderer.render(scene, camera); updatePins();
     requestAnimationFrame(frame);
