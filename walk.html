@@ -90,6 +90,17 @@ body.walking .toast { bottom: calc(196px + env(safe-area-inset-bottom, 0px)); le
 .tour button:disabled { opacity: .4; cursor: default; }
 body.touring .joy, body.touring .spots, body.touring .toast, body.touring .acts, body.touring .hint { display: none !important; }
 .arcpad { position: relative; flex: 1 0 100%; height: 124px; }
+.pad16 { flex: 1 0 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 2px 0 4px; }
+.pad16 .g { display: grid; grid-template-columns: repeat(4, 40px); gap: 5px; padding: 8px 10px 10px; background: #f4f1ea; border-radius: 16px 16px 8px 8px; box-shadow: inset 0 -6px 0 #e2ddd3; }
+.pad16 .g button { width: 40px; height: 34px; padding: 0; border-radius: 7px; background: #fbfaf7; border: 1px solid #d9d3c8; position: relative; transition: transform .3s, box-shadow .3s, background .3s; }
+.pad16 .g button svg { width: 26px; height: 18px; transition: transform .35s; }
+.pad16 .g button[aria-pressed="true"] { background: var(--k); border-color: transparent; box-shadow: 0 0 12px var(--k); }
+.pad16 .g button[aria-pressed="true"] svg { transform: rotate(var(--t)); }
+.pad16 .g button[aria-pressed="true"] svg path { stroke: #fff; }
+.pad16 .m { display: flex; gap: 6px; }
+.pad16 .m button { font-size: 11px; letter-spacing: .06em; padding: 5px 9px; }
+.pad16 .m button[aria-pressed="false"] { background: transparent; color: var(--fg, #f4f1ea); border: 1px solid rgba(255,255,255,.35); }
+.pad16 span { font-size: 11px; color: var(--muted); }
 .arcpad .arc { position: absolute; left: 50%; top: 8px; width: 176px; height: 88px; margin-left: -88px; border: 14px solid #f4f1ea; border-bottom: 0; border-radius: 88px 88px 0 0; box-sizing: border-box; opacity: .9; }
 .arcpad span { position: absolute; left: 0; right: 0; top: 98px; text-align: center; font-size: 11px; color: var(--muted); }
 .arcpad button.k { position: absolute; width: 38px; height: 38px; margin-left: -19px; border-radius: 50%; padding: 0; background: var(--k); border: 3px solid rgba(255,255,255,.9); transition: transform .35s, box-shadow .35s; }
@@ -239,7 +250,7 @@ function runTweens(now) {
 // ---------- loading
 const draco = new THREE.DRACOLoader(); draco.setDecoderPath('./draco/'); draco.setDecoderConfig({ type: 'js' });
 const loader = new THREE.GLTFLoader(); loader.setDRACOLoader(draco);
-const groups = { RF: [], RP: [], TC: [], TG: [], JP: [], AL: [], PC: [], PS: [], DG: [] };
+const groups = { RF: [], RP: [], TC: [], TG: [], JP: [], AL: [], PC: [], PS: [], DG: [], WV: [] };
 const roofParts = [], clipParts = [], CLIP = new THREE.Plane(new THREE.Vector3(0, -1, 0), 5.7);
 const named = {};                     // name -> world box, kept from before the merge
 const colliders = [];                 // meshes the walker's rays test (merged chunks + the moving pieces)
@@ -467,7 +478,9 @@ function stepWalkers(dt, t) {
 }
 function addClimber() {
   if (!W.pods || !W.pods[0]) return;
-  const F = figure(LOOKS[0], false); scene.add(F.G); climber = { F, walls: colliders.filter(m => m.userData.wall), c: B(W.pods[0][0], W.pods[0][1], 0), phi: (W.arc ? Math.atan2(W.arc.at[1] - W.pods[0][1], W.arc.at[0] - W.pods[0][0]) * 180 / Math.PI : 97) - 32 };
+  const F = figure(LOOKS[0], false); scene.add(F.G);
+  climber = W.wall ? { F, walls: colliders.filter(m => m.userData.wall), c: B(W.wall.c[0], W.wall.c[1], 0), phi: W.wall.a0 + W.wall.span * 0.3 }
+    : { F, walls: colliders.filter(m => m.userData.wall), c: B(W.pods[0][0], W.pods[0][1], 0), phi: (W.arc ? Math.atan2(W.arc.at[1] - W.pods[0][1], W.arc.at[0] - W.pods[0][0]) * 180 / Math.PI : 97) - 32 };
 }
 const _r2 = new THREE.Raycaster(); _r2.firstHitOnly = true;
 function stepClimber(dt, t) {
@@ -580,15 +593,15 @@ function addSpots() {
   const d = u(W.door.deg);
   SPOTS.push({ id: 'door', label: 'Front door', c: '#d8cbbb', stand: [d[0] * 10.2, d[1] * 10.2], look: [0, 0],
     fly: { eye: [d[0] * 40, d[1] * 40, 17], tgt: [0, 0, 3] },
-    title: 'Good Company', text: 'A study café on the old town square, a short walk from home. Your key card (our logo: two people, linked) opens your locker by the door and switches on the arc panel at the climbing wall.' });
+    title: 'Good Company', text: 'A study café on the old town square, a short walk from home. Your key card (our logo: two people, linked) opens your locker by the door and switches on the arc panel by your room door.' });
   const T = W.table.at, tr = Math.hypot(T[0], T[1]), to = [T[0] / tr, T[1] / tr];
   SPOTS.push({ id: 'table', label: 'Tulip table + Geode seats', c: '#3fae7a', at: T, r: W.table.r, focus: [T[0], T[1], 0.8], stand: [T[0] + to[0] * 1.35, T[1] + to[1] * 1.35], look: [T[0], T[1]], lookZ: 0.55,
     act: 'bloom', btns: [['Fold it and open again', () => { ACT.bloom(false); setTimeout(() => ACT.bloom(true), 350); }]],
     title: 'Tulip table + Geode seats · table and seats team', text: 'Each Geode seat glows its own colour and can come to get you. When two people sit, both seats turn one warm orange and the Tulip blooms open into a table for two. When the bubble in the middle swells red it is break time: press it and the Tulip folds shut.' });
   if (W.arc) { const A = W.arc.at, n = W.arc.n;
-    SPOTS.push({ id: 'arc', label: 'Climbing wall · arc panel', c: '#ee7b5e', at: A, r: W.arc.r, focus: [A[0], A[1], 0.75], stand: [A[0] + n[0] * 1.1, A[1] + n[1] * 1.1], look: [A[0], A[1]], lookZ: 0.7,
-      act: 'route', pad: true, btns: [['BONJOUR: our two routes meet', () => bonjour()], ['Climb', () => climbStart(routeOut.indexOf(true) >= 0 ? routeOut.indexOf(true) : 0)]],
-      title: 'Arc panel · our wall', text: 'Your key card is in, so the panel is on and remembers your route. Turn the rim to pick a mode. DOODLE: each knob is one hold, twist it and the hold turns out of the wall. BONJOUR: you both pick it, and your two routes meet. STAR: the wall gives you a route someone else drew.' }); }
+    SPOTS.push({ id: 'arc', label: 'Climbing wall · arc panel', c: '#ee7b5e', at: A, r: W.arc.r, focus: [A[0], A[1], 1.15], stand: [A[0] + n[0] * 1.15, A[1] + n[1] * 1.15], look: [A[0], A[1]], lookZ: 1.12,
+      act: 'route', pad: true, btns: [['Climb your route', () => climbStart()]],
+      title: 'Arc panel · by the room door', text: 'Your key card is in, so the panel is on and remembers your route. Turn the rim to pick a mode. DOODLE: the 16 knobs are the 16 plywood panels of the wall; twist one and its wave hold turns out of the wall. BONJOUR: you both pick it, and your two routes meet. STAR: the wall gives you a route someone else drew.' }); }
   if (W.pair) { const P = W.pair.at, n = W.pair.n;
     SPOTS.push({ id: 'pair', label: "The booth", c: '#7e6bd6', at: P, r: W.pair.r, focus: [P[0], P[1], 0.6], stand: [P[0] + n[0] * 0.85, P[1] + n[1] * 0.85], look: [P[0], P[1]], lookZ: 0.5,
       act: 'pair', btns: [['Walk up again', () => { ACT.pair(false); setTimeout(() => ACT.pair(true), 1700); }]],
@@ -652,19 +665,20 @@ const ACT = {
     setVis(groups.TC, !on); setVis(groups.TG, on); groups.TC.concat(groups.TG).forEach(o => o.traverse(c => { if (c.userData.petalled) c.visible = false; }));
     if (PETALS.length) foldPetals(on ? 0 : 1, on ? 1900 : 1100); if (!on) return;
     SFX.bloom(); const sp = SPOTS.find(s => s.id === 'table'); if (sp) attend(B(sp.focus[0], sp.focus[1], sp.focus[2]), 800);
-    groups.TG.forEach(o => {
+    groups.TG.forEach((o, i) => {
       const tw = groups.TC.find(c => c.name.replace('TC__', '').replace('calm', '') === o.name.replace('TG__', '').replace('green', ''));
+      if (tw && tw.isMesh && o.isMesh && tw.geometry === o.geometry) { remember(tw); remember(o); pairLerp(o, tw, o, 0); tween(1700, e => pairLerp(o, tw, o, e), null, 'io', 150 + (i % 5) * 60); return; }
       const h = remember(o), same = tw && wbox(tw).max.distanceTo(wbox(o).max) < 0.01 && wbox(tw).min.distanceTo(wbox(o).min) < 0.01;
       if (same) return;
       o.scale.set(h.s.x * 0.85, h.s.y * 0.2, h.s.z * 0.85);
       tween(1500, e => { o.scale.set(h.s.x * (0.85 + 0.15 * e), h.s.y * (0.2 + 0.8 * e), h.s.z * (0.85 + 0.15 * e)); }, null, 'elastic', 250);
     });
   },
-  route(on) {   // v5: walking up checks you in; the knobs bring routes out; walking away puts them all back
+  route(on) {   // 12-17 film wall: walking up checks you in (key card); the 16 knobs bring holds out; walking away puts them back
     if (state.route === on) return; state.route = on;
     if (on) { checkIn(); return; }
     if (climb) return;
-    KCOL.forEach((c, i) => popRoute(i, false)); glowMini(0); return;
+    clearWall(); return;
     const byName = {}; groups.RF.forEach(o => byName[o.name.slice(4)] = o);
     if (!on) { setVis(groups.RF, true); setVis(groups.RP, false); glowMini(0); return; }
     checkIn(); setTimeout(() => state.route && glowMini(1), 900);
@@ -751,10 +765,7 @@ function showToast(s) {
   if (toastFor === s.id) return; toastFor = s.id;
   $('toast-t').textContent = s.title; $('toast-p').textContent = s.text;
   const r = $('toast-r'); r.textContent = '';
-  if (s.pad) { const pad = document.createElement('div'); pad.className = 'arcpad'; pad.innerHTML = '<i class="arc"></i><span>knobs = routes</span>';
-    [[0, 'b'], [1, 'l'], [2, 'r'], [3, 't']].forEach(([k, pos]) => { const b = document.createElement('button'); b.dataset.k = k; b.className = 'k ' + pos; b.style.setProperty('--k', KHEX[k]);
-      b.setAttribute('aria-label', 'Twist the ' + KNAME[k].toLowerCase() + ' knob'); b.setAttribute('aria-pressed', String(routeOut[k])); b.addEventListener('click', () => { ac(); twistKnob(k); }); pad.appendChild(b); });
-    r.appendChild(pad); }
+  if (s.pad) r.appendChild(buildPad());
   (s.btns || []).forEach(([t, fn, k]) => { const b = document.createElement('button'); b.textContent = t; if (k) b.dataset.k = k; b.addEventListener('click', fn); r.appendChild(b); });
   if (s.id === 'pouf') markTOD();
   $('toast').hidden = false;
@@ -987,9 +998,7 @@ if (/(^|#|&)ar($|&)/.test(location.hash.slice(1)) || /[?&]ar\b/.test(location.se
 // and open as you come. The booth's seat + table come out side by side on lazy tongs when you walk up (11-29 viki: no levers). A dog comes to say hi.
 // A guided story tour (Next / Back) walks you through the film.
 let mode = 'walk';                // walk | glide | sit | lie | climb | ride | tour
-const KCOL = ['coral', 'yellow', 'mint', 'lavender'], KHEX = ['#F26A4F', '#F7B733', '#45C4A0', '#B9A3EC'], KNAME = ['Coral', 'Yellow', 'Mint', 'Lavender'];
-const routeOut = [false, false, false, false];
-const SEATS = [], ROUTE = {};
+const SEATS = [];
 let netCol = null, dog = null, sitting = null, lying = null, climb = null, tourOn = false;
 Object.assign(SFX, {
   grip(i) { tone(330 + (i % 5) * 40, 0, 0.09, 'triangle', 0.06); hush(0, 0.12, 0.02, 1800, 2600); },
@@ -1016,7 +1025,7 @@ function glide(pos, y1, p1, ms, done) {      // move the eye smoothly (no walkin
 }
 
 // ---------- seats: every chair, stool, bench, egg chair, pouf piece and roof cushion you can sit on
-const SEAT_RE = /^(cave_chair\d+_seat|cave_dtab_.*stool\d+_seat|soft_cushion_\d+|ot_bench\d+|cave_bench_s|rl_egg\d+_cushion|JP__jp_seat_cushion|PC__pouf_closed.*|pouf_piece\d*)$/;
+const SEAT_RE = /^(geode_[a-z0-9_]+_seat|cave_chair\d+_seat|cave_dtab_.*stool\d+_seat|soft_cushion_\d+|ot_bench\d+|cave_bench_s|rl_egg\d+_cushion|JP__jp_seat_cushion|PC__pouf_closed.*|pouf_piece\d*)$/;
 function collectSeats(root) {
   const live = {}; root.traverse(o => { if (o.isMesh && /^(JP__|PC__)/.test(o.name)) live[o.name] = o; });
   for (const n in named) {
@@ -1141,41 +1150,61 @@ function stairsGo(dir, done) {
   next();
 }
 
-// ---------- routes on the climbing wall: 4 colours = the arc's 4 knobs
+// ---------- the climbing wall (12-17, as in the film): every room's outer wall = 4 x 4 plywood panels, one wave hold per panel
+// sitting flush in its own hole; the Arc Panel by the room door has 4 x 4 knobs, knob (i, j) = the wave on panel (i, j) ("0 对 0").
+// Twist a knob and its wave pushes out of the plywood and turns. Pod 1's waves come as WV__w_i_j_in (resting) / _out (popped).
+const WAVE = {}, MINI = {}, waveOut = {};
+const HCOL = { pink: '#F2799F', mint: '#5FD39E', teal: '#3EBFC6', lav: '#9C7CF0', yellow: '#F7CF3A', peach: '#F79A5E', lime: '#A8D65A' };
+const PRESET = { STAR: ['1_0', '2_1', '1_2', '2_3'], HER: ['0_0', '0_1', '1_2', '1_3'], HIM: ['3_0', '3_1', '2_2', '2_3'] };
+let arcMode = 'DOODLE';
 function collectRoutes() {
-  const ins = {}; groups.RF.forEach(o => { const m = o.name.match(/route_([a-z]+)_(\d+)_in/); if (m) ins[m[1] + '_' + m[2]] = o; });
-  groups.RP.forEach(o => {
-    const m = o.name.match(/route_([a-z]+)_(\d+)_out/); if (!m) return;
-    (ROUTE[m[1]] = ROUTE[m[1]] || []).push({ o, tw: ins[m[1] + '_' + m[2]] || null, c: wbox(o).getCenter(new THREE.Vector3()) });
-  });
-  for (const k in ROUTE) ROUTE[k].sort((a, b) => a.c.y - b.c.y);
+  groups.WV.forEach(o => { const m = (o.name || '').match(/^WV__w_(\d)_(\d)_(in|out)$/); if (!m) return; const k = m[1] + '_' + m[2]; (WAVE[k] = WAVE[k] || { k })[m[3]] = o; });
+  groups.AL.forEach(o => { const m = (o.name || '').match(/^AL__mini_(\d)_(\d)_(in|out)$/); if (!m) return; const k = m[1] + '_' + m[2]; (MINI[k] = MINI[k] || { k })[m[3]] = o; });
+  for (const k in WAVE) { const w = WAVE[k]; if (!w.in || !w.out) { delete WAVE[k]; continue; } remember(w.in); remember(w.out); w.c = wbox(w.out).getCenter(new THREE.Vector3()); w.out.visible = false; waveOut[k] = false;
+    w.col = (W.waves && W.waves[k] && HCOL[W.waves[k].col]) || '#ee7b5e'; }
+  for (const k in MINI) { const m = MINI[k]; if (!m.in || !m.out) { delete MINI[k]; continue; } remember(m.in); remember(m.out); m.out.visible = false; }
 }
-function popRoute(ci, on, delay) {
-  const col = KCOL[ci], L = ROUTE[col]; if (!L || routeOut[ci] === on) return 0; routeOut[ci] = on;
-  L.forEach((r, i) => {
-    const h = remember(r.o), tw = r.tw;
-    const d = tw ? localDelta(r.o, wbox(tw).getCenter(new THREE.Vector3()).sub(r.c)) : new THREE.Vector3();
-    setTimeout(() => {
-      if (routeOut[ci] !== on) return;
-      if (on) { if (tw) tw.visible = false; r.o.visible = true; r.o.position.copy(h.p).add(d); SFX.tok(i); tween(600, e => r.o.position.copy(h.p).addScaledVector(d, 1 - e), null, 'back'); }
-      else tween(380, e => r.o.position.copy(h.p).addScaledVector(d, e), () => { if (!routeOut[ci]) { r.o.visible = false; r.o.position.copy(h.p); if (tw) tw.visible = true; } });
-    }, (delay || 0) + i * (on ? 150 : 40));
-  });
-  knobGlow(ci, on);
-  document.querySelectorAll('.arcpad button[data-k="' + ci + '"]').forEach(b => b.setAttribute('aria-pressed', String(on)));
-  if (on && L.length) { attend(L[(L.length / 2) | 0].c, 1200, (delay || 0) + 150); }
-  return L.length;
+function pairLerp(mov, a, b, e) { const A = remember(a), Bq = remember(b); mov.position.lerpVectors(A.p, Bq.p, e); mov.quaternion.copy(A.q).slerp(Bq.q, Math.max(0, Math.min(1, e))); mov.scale.lerpVectors(A.s, Bq.s, Math.max(0, Math.min(1.08, e))); }
+const miniMats = {};
+function miniGlow(k, on) {
+  const m = MINI[k]; if (!m) return; let ms = miniMats[k];
+  if (!ms) { ms = miniMats[k] = []; [m.in, m.out].forEach(x => x.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.emissive = new THREE.Color(WAVE[k] ? WAVE[k].col : '#ee7b5e'); o.material.emissiveIntensity = 0; ms.push(o.material); } })); }
+  const a = ms[0] ? ms[0].emissiveIntensity : 0; tween(on ? 500 : 350, e => ms.forEach(q => q.emissiveIntensity = a + ((on ? 0.75 : 0) - a) * e));
 }
-const knobMats = {};
-function knobGlow(ci, on) {
-  let ms = knobMats[ci];
-  if (!ms) { const m = cafe && cafe.getObjectByName('AL__mini_' + ci + '_out'); if (!m) return; ms = knobMats[ci] = { o: m, mats: [] };
-    m.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.emissive = o.material.color.clone(); o.material.emissiveIntensity = 0; ms.mats.push(o.material); } }); }
-  const h = remember(ms.o);
-  tween(500, e => { ms.mats.forEach(m => m.emissiveIntensity = on ? 0.8 * e : 0.8 * (1 - e)); const k = 1 + 0.25 * Math.sin(e * Math.PI); ms.o.scale.copy(h.s).multiplyScalar(k); });
+function popWave(k, on, delay, quiet) {
+  const w = WAVE[k]; if (!w || waveOut[k] === on) return 0; waveOut[k] = on; const mi = MINI[k];
+  setTimeout(() => {
+    if (waveOut[k] !== on) return;
+    const go = e => { pairLerp(w.out, w.in, w.out, e); if (mi) pairLerp(mi.out, mi.in, mi.out, e); };
+    if (on) { w.in.visible = false; w.out.visible = true; if (mi) { mi.in.visible = false; mi.out.visible = true; } go(0); SFX.tok(+k[0] + 2 * +k[2]); tween(650, go, null, 'back'); }
+    else tween(380, e => go(1 - e), () => { if (!waveOut[k]) { w.out.visible = false; w.in.visible = true; if (mi) { mi.out.visible = false; mi.in.visible = true; } } });
+    miniGlow(k, on);
+    if (on && !quiet) attend(w.c, 900);
+  }, delay || 0);
+  padSync(); return 1;
 }
-function twistKnob(ci) { const on = !routeOut[ci]; popRoute(ci, on); }
-function bonjour() { checkIn(); [0, 1].forEach(ci => popRoute(ci, true, 1300 + ci * 500)); }
+function popRoute(keys, on, delay, step) { let n = 0; keys.forEach((k, i) => { n += popWave(k, on, (delay || 0) + i * (step || 230), i > 0); }); if (on && keys.length && WAVE[keys[keys.length - 1]]) attend(WAVE[keys[(keys.length / 2) | 0]].c, 1200, (delay || 0) + 200); return n; }
+function clearWall(but) { Object.keys(waveOut).forEach(k => { if (waveOut[k] && !(but && but.includes(k))) popWave(k, false); }); }
+function twistKnob(k) { if (arcMode !== 'DOODLE') setArcMode('DOODLE', true); popWave(k, !waveOut[k]); }
+function bonjour() { checkIn(); setArcMode('BONJOUR', true); clearWall(PRESET.HER.concat(PRESET.HIM)); popRoute(PRESET.HER, true, 1300); popRoute(PRESET.HIM, true, 1500, 260); }
+function star() { setArcMode('STAR', true); clearWall(PRESET.STAR); popRoute(PRESET.STAR, true, 200); }
+function setArcMode(m, quiet) { arcMode = m; document.querySelectorAll('.pad16 .m button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m))); const sp = $('pad16-s'); if (sp) sp.textContent = MODE_TXT[m]; if (!quiet) { if (m === 'BONJOUR') bonjour(); else if (m === 'STAR') star(); } }
+const MODE_TXT = { DOODLE: 'DOODLE · each knob = one hold on the wall: twist to draw your route', BONJOUR: 'BONJOUR · you both pick it: your two routes meet at the top', STAR: 'STAR · the wall gives you a route someone else drew' };
+const WAVE_SVG = '<svg viewBox="0 0 26 18"><path d="M3 12 C 7 3, 10 3, 13 9 S 19 15, 23 6" fill="none" stroke="#9a948c" stroke-width="3" stroke-linecap="round"/></svg>';
+const POPA = [35, -40, 70, -15];
+function padSync() { document.querySelectorAll('.pad16 .g button').forEach(b => b.setAttribute('aria-pressed', String(!!waveOut[b.dataset.k]))); }
+function buildPad() {
+  const pad = document.createElement('div'); pad.className = 'pad16';
+  const g = document.createElement('div'); g.className = 'g'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'The 16 knobs of the arc panel');
+  for (let j = 3; j >= 0; j--) for (let i = 0; i < 4; i++) { const k = i + '_' + j, b = document.createElement('button'); b.dataset.k = k; b.innerHTML = WAVE_SVG;
+    b.style.setProperty('--k', WAVE[k] ? WAVE[k].col : '#ee7b5e'); b.style.setProperty('--t', POPA[(i + j) % 4] + 'deg');
+    b.setAttribute('aria-label', 'Knob ' + (i + 1) + ' across, ' + (j + 1) + ' up'); b.setAttribute('aria-pressed', String(!!waveOut[k]));
+    b.addEventListener('click', () => { ac(); twistKnob(k); }); g.appendChild(b); }
+  const m = document.createElement('div'); m.className = 'm';
+  ['DOODLE', 'BONJOUR', 'STAR'].forEach(x => { const b = document.createElement('button'); b.dataset.m = x; b.textContent = x; b.setAttribute('aria-pressed', String(arcMode === x)); b.addEventListener('click', () => { ac(); setArcMode(x); }); m.appendChild(b); });
+  const sp = document.createElement('span'); sp.id = 'pad16-s'; sp.textContent = MODE_TXT[arcMode];
+  pad.appendChild(m); pad.appendChild(g); pad.appendChild(sp); return pad;
+}
 
 // ---------- climbing: hold by hold up a route, then over the top onto the pod roof (a timed training)
 const SKIN = lin(0xe3b796);
@@ -1187,11 +1216,13 @@ function hand() {
 }
 function between(m, a, b) { const d = b.clone().sub(a), L = d.length(); m.position.copy(a).add(b).multiplyScalar(0.5); m.scale.set(1, L, 1); m.quaternion.setFromUnitVectors(vec(0, 1, 0), d.normalize()); }
 let hands = null;
-function climbStart(ci, autoMs) {
-  const col = KCOL[ci]; let L = ROUTE[col]; if (!L || !L.length || !W.pods) return;
-  if (!routeOut[ci]) popRoute(ci, true);
-  const pc = B(W.pods[0][0], W.pods[0][1], 0);
-  const H = L.filter(r => r.c.y > 0.45).map(r => r.c.clone());
+function climbStart(ci, autoMs) {     // up the waves that are out, lowest first (none out: the STAR route)
+  if (!W.pods || !Object.keys(WAVE).length) return;
+  let on = Object.keys(waveOut).filter(k => waveOut[k]);
+  if (arcMode === 'BONJOUR' && ci === 1 && PRESET.HIM.every(k => waveOut[k])) on = PRESET.HIM.slice();     // the tour: Liam climbs his half
+  if (on.length < 2) { star(); setTimeout(() => climbStart(ci, autoMs), 1400); return; }
+  const pc = W.wall ? B(W.wall.c[0], W.wall.c[1], 0) : B(W.pods[0][0], W.pods[0][1], 0);
+  const H = on.map(k => WAVE[k].c.clone()).sort((a, b) => a.y - b.y).filter(c => c.y > 0.45);
   if (H.length < 2) return;
   if (!hands) hands = [hand(), hand()];
   hideToast(); auto = null; vel.set(0, 0, 0);
@@ -1221,8 +1252,8 @@ function stepHands() {
   hands.forEach((h, i) => { const sh = cam.clone().add(vec(0, -0.32, 0)).addScaledVector(right, i ? 0.2 : -0.2); between(h.userData.arm, sh, h.position); });
 }
 function hud() { if (!climb) { $('hud').hidden = true; return; } const s = (performance.now() - climb.t0) / 1000;
-  $('hud').hidden = false; $('hud').style.setProperty('--c', KHEX[climb.ci]);
-  $('hud').textContent = KNAME[climb.ci] + ' route · hold ' + Math.min(climb.n, climb.k + 1) + ' of ' + climb.n + ' · ' + Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+  $('hud').hidden = false; $('hud').style.setProperty('--c', '#ee7b5e');
+  $('hud').textContent = arcMode + ' route · hold ' + Math.min(climb.n, climb.k + 1) + ' of ' + climb.n + ' · ' + Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
 function reach() {
   if (!climb || climb.busy || mode !== 'climb') return; const C = climb;
   if (C.k >= C.H.length - 1) { topOut(); return; }
@@ -1244,7 +1275,7 @@ function topOut() {
     camera.position.copy(e < 0.62 ? a : b); yaw = yawT = yaw + wrap(yIn - yaw) * 0.08; pitch = pitchT = pitch * 0.92; camera.rotation.set(pitch, yaw, 0); }, () => {
     feet = g; climb = null; hud(); mode = 'walk'; SFX.done();
     const t = Math.floor(secs / 60) + ':' + String(Math.floor(secs % 60)).padStart(2, '0');
-    showToast({ id: 'topped', title: 'Route done · ' + KNAME[C.ci], text: C.n + ' holds in ' + t + '. You are on the room roof: the net is right here, and the slide takes you back down.',
+    showToast({ id: 'topped', title: 'Route done · ' + arcMode, text: C.n + ' holds in ' + t + '. You are on the room roof: the net is right here, and the slide takes you back down.',
       btns: [['Climb another route', () => { hideToast(); goSpot(SPOTS.find(s => s.id === 'arc')); }]] });
     checkActs(true);
   }, 'io');
@@ -1256,11 +1287,10 @@ function letGo() {
   glide(vec(q.x, feet + EYE, q.z), yawOf(n.clone()), 0, 700, () => { mode = 'walk'; checkActs(true); });
 }
 function nearWall() {
-  if (!W.climb || !W.pods || feet > 0.6) return false; const pc = B(W.pods[0][0], W.pods[0][1], 0), p = camera.position;
-  const d = Math.hypot(p.x - pc.x, p.z - pc.z), L = ROUTE.coral || []; if (d > W.climb.r + 2.0 || d < W.climb.r * 0.7) return false;
-  return Object.values(ROUTE).some(L => L.some(r => Math.hypot(r.c.x - p.x, r.c.z - p.z) < 2.2));
+  if (!W.wall || feet > 0.6) return false; const pc = B(W.wall.c[0], W.wall.c[1], 0), p = camera.position;
+  const d = Math.hypot(p.x - pc.x, p.z - pc.z); if (d > W.wall.r + 2.0 || d < W.wall.r) return false;
+  return Object.values(WAVE).some(w => Math.hypot(w.c.x - p.x, w.c.z - p.z) < 2.2);
 }
-function nearestRoute() { const p = camera.position; let best = 0, bd = 1e9; KCOL.forEach((c, i) => (ROUTE[c] || []).forEach(r => { const d = Math.hypot(r.c.x - p.x, r.c.z - p.z); if (d < bd) { bd = d; best = i; } })); return best; }
 
 // ---------- what you can do here (checked a few times a second while you walk)
 let lastActs = 0;
@@ -1271,8 +1301,8 @@ function checkActs(force) {
   if (onNet()) a.push(['Lie down on the net', lieDown, 'go']);
   if (nearSlideTop()) a.push(['Slide down', () => slideDown(), 'go']);
   const st = nearStairs(); if (st) a.push([st > 0 ? 'Walk up the stairs' : 'Walk down the stairs', () => stairsGo(st), 'go']);
-  if (nearWall()) { const ci = nearestRoute(); a.push(['Climb the ' + KNAME[ci].toLowerCase() + ' route', () => climbStart(ci), 'go']); }
-  const s = nearSeat(); if (s) a.push([/soft_cushion/.test(s.n) ? 'Sit on the roof' : /egg/.test(s.n) ? 'Sit in the egg chair' : /pouf/i.test(s.n) ? 'Sit on the pouf' : 'Sit down', () => sitOn(s)]);
+  if (nearWall()) a.push([Object.values(waveOut).filter(Boolean).length >= 2 ? 'Climb your route' : 'Climb the STAR route', () => climbStart(), 'go']);
+  const s = nearSeat(); if (s) a.push([/soft_cushion/.test(s.n) ? 'Sit on the roof' : /egg/.test(s.n) ? 'Sit in the egg chair' : /geode/.test(s.n) ? 'Sit on the Geode' : /pouf/i.test(s.n) ? 'Sit on the pouf' : 'Sit down', () => sitOn(s)]);
   setActs(a);
 }
 function stepMode(dt, t) {      // the eye in sit / lie / climb: look around, small life
@@ -1285,6 +1315,7 @@ function stepMode(dt, t) {      // the eye in sit / lie / climb: look around, sm
 // ---------- the bloom table: its petal top splits into petals that fold shut (a bud) and open flat when you come
 const PETALS = [];
 function splitPetals() {
+  if (groups.TC.concat(groups.TG).some(o => /tulip/.test(o.name))) return;   // 12-17: the real Tulip folds by itself (ACT.bloom)
   const tops = [];
   for (const grp of [groups.TC, groups.TG]) {
     let best = null, ba = 0; const all = []; grp.forEach(o => o.traverse(c => { if (c.isMesh) all.push(c); }));
@@ -1459,9 +1490,9 @@ const STORY = () => {
   const S = id => SPOTS.find(s => s.id === id), T = W.table && W.table.at, A = W.arc, Ai = W.arc_in, P1 = W.pods && W.pods[0];
   const pol = (a, r) => [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)];
   // Mila's coral route on Pod 1's net-facing face: stand on the floor in front of it, looking between her door and the holds
-  const CR = ROUTE.coral || [], ch = CR.length > 2 ? CR[2].c : null; let her = null;
-  if (ch && P1) { const hx = ch.x, hy = -ch.z, dx = hx - P1[0], dy = hy - P1[1], r = Math.hypot(dx, dy) || 1, nx = dx / r, ny = dy / r;
-    her = { at: [hx + nx * 2.4 + ny * 0.2, hy + ny * 2.4 - nx * 0.2], look: [hx + ny * 0.35, hy - nx * 0.35] }; }
+  let her = null;
+  if (W.wall) { const am = (W.wall.a0 + W.wall.span * 0.45) * Math.PI / 180, c = W.wall.c, R = W.wall.r;
+    her = { at: [c[0] + Math.cos(am) * (R + 3.6), c[1] + Math.sin(am) * (R + 3.6)], look: [c[0] + Math.cos(am) * R, c[1] + Math.sin(am) * R] }; }
   return [
     // 11-29 00:54Z viki: "最开始…不用直接切入故事，可以多一些…咖啡厅的环境的描绘，比如说大家来喝咖啡啊，不同人工作啊，有的人在攀岩" -> 4 everyday stops first
     { t: 'Good Company', p: 'Most people in this neighbourhood now work from home, alone. Good Company is a study café a short walk away, on the old town square: people drop in for coffee, settle down to work, and take their breaks on the climbing wall.', spot: 'door' },
@@ -1469,12 +1500,11 @@ const STORY = () => {
     { t: 'Everyone works their own way', p: 'Alone at a Tulip table by the windows, in small groups in the middle ring, deep focus inside the quiet study rooms.', at: pol(205, 6.2), lookAt: pol(170, 7.6), lookZ: 0.9 },
     { t: 'A break, on the wall', p: 'Someone is always climbing. Here a break is not a phone scroll: you take a route up the wall and come back to work by the slide.', at: pol(106, 7.7), lookAt: pol(97, 4.9), lookZ: 2.2 },
     { t: 'Two strangers', p: 'Liam and Mila both work from home and have never met. Today Liam tries the café.', spot: 'table' },
-    { t: 'Key card', p: 'Your key card is our logo: two people, linked. Slide it into the arc panel to switch the panel on. It remembers your route.', lk: true },
-    { t: "Liam's Tulip", p: 'His Geode seat glows and leads him to a Tulip. June asks "Is this seat taken?", both seats turn one warm orange, and the Tulip opens into a table for two. When the bubble swells red it is break time: a press, and the Tulip folds shut.', spot: 'table', go: () => ACT.bloom(true) },
-    { t: 'The arc panel', p: 'Turn the rim to pick a mode. DOODLE: each knob is one hold, twist it and the hold turns out of the wall. STAR: the wall gives you a route someone else drew. BONJOUR: you both pick it, and your two routes meet. Liam and Mila both pick BONJOUR: coral for her, yellow for him.', spot: 'arc', go: () => bonjour() },
-    // 11-29 viki 00:51Z: no holds inside the pods; Mila walks out of Pod 1 and climbs its face toward the net
-    her && { t: 'Her way up', p: 'Mila has never climbed. Her coral route starts beside a room door on the side facing the net and goes up to the roof through a gap in the net.', at: her.at, lookAt: her.look, lookZ: 1.9, go: () => { if (!routeOut[0]) popRoute(0, true); } },
-    { t: 'Climb', p: 'Liam climbs the yellow route on the outer wall. Tap Next when he reaches the top.', climb: 1 },
+    { t: 'Key card', p: 'Your key card is our logo: two people, linked. Slide it into the arc panel by your room door to switch the panel on. It remembers your route.', lk: true },
+    { t: "Liam's Tulip", p: 'His Geode seat noticed him first and glows. June asks "Did your chair bring you here too?", both Geodes turn one warm orange, and the Tulip opens into a table for two. When the bubble swells red it is break time: a press, and the Tulip folds shut.', spot: 'table', go: () => ACT.bloom(true) },
+    { t: 'The arc panel', p: 'Every room has a panel by its door. Turn the rim to pick a mode. DOODLE: the 16 knobs are the 16 plywood panels of the wall; twist one and its hold turns out. STAR: the wall gives you a route someone else drew. BONJOUR: you both pick it, and your two routes meet. Liam and Mila both pick BONJOUR.', spot: 'arc', go: () => bonjour() },
+    her && { t: 'Two routes', p: 'The holds they set push out of the plywood, one by one: hers from the left, his from the right. They meet at the top.', at: her.at, lookAt: her.look, lookZ: 1.7, go: () => { if (!waveOut[PRESET.HER[0]]) bonjour(); } },
+    { t: 'Climb', p: 'Liam climbs his route on the plywood wall. Tap Next when he reaches the top.', climb: 1 },
     { t: 'On top', p: 'Their two BONJOUR routes meet at the top. "…Hi." "Hi." "Guess that\'s us."', look: W.net && W.net.at },
     { t: 'The net', p: 'Up here is for rest: lie on the net, talk, look down at the quiet rooms.', net: true },
     { t: 'The slide', p: 'Back to work the fast way.', slide: true },
@@ -1549,8 +1579,8 @@ const nextFrame = () => new Promise(r => setTimeout(r, 0));
       const s = SPOTS[0]; camera.position.copy(B(...s.fly.eye)); controls.target.copy(B(...s.fly.tgt)); controls.update();
       if (renderer.shadowMap.enabled) renderer.shadowMap.needsUpdate = true;
       $('loading').hidden = true; resize(); ready = true;
-      if (DEBUG) window.__gc = { THREE, B, W, scene, camera, renderer, colliders, named, groups, PEOPLE, WALKERS, SPOTS, groundAt, blocked, near, placeWalker, setWalk, goSpot, setTOD, ACT, state, proximity, feet: () => feet, draws: nb,
-        SEATS, ROUTE, PETALS, TONGS, treads: () => TREADS, stairsGo, nearStairs, netCol: () => netCol, dog: () => dog, mode: () => mode, sitOn, standUp, lieDown, getUp, climbStart, reach, letGo, slideDown, tourStart, tourNext, tourBack, tourEnd, popRoute, twistKnob, bonjour, checkActs, onNet, nearSeat, netUnder, navPath, foldPetals, pairMove, acts: () => actsKey, climbing: () => climb, setMode: m => { mode = m; }, tourK: () => tourK };
+      if (DEBUG) window.__gc = { THREE, B, W, scene, camera, renderer, controls, flyTo, colliders, named, groups, PEOPLE, WALKERS, SPOTS, groundAt, blocked, near, placeWalker, setWalk, goSpot, setTOD, ACT, state, proximity, feet: () => feet, draws: nb,
+        SEATS, PETALS, TONGS, treads: () => TREADS, stairsGo, nearStairs, netCol: () => netCol, dog: () => dog, mode: () => mode, sitOn, standUp, lieDown, getUp, climbStart, reach, letGo, slideDown, tourStart, tourNext, tourBack, tourEnd, popRoute, popWave, WAVE, MINI, waveOut, twistKnob, bonjour, star, setArcMode, checkActs, onNet, nearSeat, netUnder, navPath, foldPetals, pairMove, acts: () => actsKey, climbing: () => climb, setMode: m => { mode = m; }, tourK: () => tourK };
     } catch (e) { showProblem(e.message || String(e)); console.error(e); }
   }, x => { if (x.total) setLoad('Loading the café…', 0.7 * x.loaded / x.total); }, e => showProblem('the café model did not load'));
 })();
