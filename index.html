@@ -125,13 +125,13 @@ footer{padding:36px 0 48px;color:var(--mute);font-size:15px}
 
 <section id="walk"><div class="w">
 <h2>Walk into the café</h2>
-<p class="lead">The whole café as a 3D model you can walk through. It is built to match the film: plywood climbing walls with bright wave holds on every room, an arc panel with 16 knobs by each room's door (one knob per wave hold), Tulip tables with their glowing Geode seats, and the booth. Walk up to a piece and it moves: the Tulip bud blooms open, the booth's table and seats slide out, and the arc panel pops your route out of the wall (DOODLE, BONJOUR, STAR). The guided story tour follows the film, and on an iPhone the AR button puts the café on your table.</p>
+<p class="lead">The whole café as a 3D model you can walk through. It is built to match the film: plywood climbing walls with bright wave holds on every room, an arc panel with 16 knobs by each room's door (one knob per wave hold), Tulip tables with their glowing Geode seats, and the booth. Walk up to a piece and it moves: the Tulip bud blooms open, the booth's table and seats slide out, and the arc panel pops your route out of the wall (DOODLE, BONJOUR, STAR). The guided story tour follows the film, and on an iPhone the AR button lets you walk into the café at real size.</p>
 <div class="frame"><button class="poster" id="walk-go" style="background-image:url(media/walk_thumb.jpg)"><span>Load the 3D café (about 8 MB)</span></button><iframe id="walk-if" title="Good Company 3D walk-in" hidden allow="fullscreen; xr-spatial-tracking; autoplay"></iframe></div>
 <p style="margin-top:12px;color:var(--mute);font-size:15px">Drag to look, tap the floor or a spot to walk. <a href="walk.html" target="_blank" rel="noopener">Open it full screen</a>.</p>
 <div class="arbox">
-<a rel="ar" id="ar-ql" href="good-company-cafe.usdz#allowsContentScaling=1"><img src="media/ar-preview.jpg" alt="The café model, ready to put on a table in AR" width="240" height="182"></a>
+<a rel="ar" id="ar-ql" href="good-company-cafe-walkin.usdz#allowsContentScaling=0"><img src="media/ar-walkin.jpg" alt="Standing inside the café in AR: our climbing wall and a Tulip table with its Geode seat" width="240" height="360"></a>
 <img id="ar-qr2" src="media/ar-qr.png" alt="QR code: open the AR café on an iPhone" width="150" height="150" hidden>
-<div><h3>AR: put the café on your table</h3><p id="ar-txt">On an iPhone or iPad, tap the picture: the whole café opens at 1:50 (about 50 cm across, roof off) on the table in front of you. Walk around it and look in. The model is about 29 MB, so give it a few seconds.</p></div>
+<div><h3>AR: walk into the café at real size</h3><p id="ar-txt">On an iPhone or iPad, stand somewhere open, tap the picture and point the phone at the floor. The café appears around you at 1:1, so the walls, the climbing holds and the seats are their real size next to you. You start inside, in front of our climbing wall with the Tulip table on your left. Walk around and look up at the dome. The model is about 32 MB, so give it a few seconds. A table-size version (1:50) is in the 3D café under AR walk-in.</p></div>
 </div>
 <h3 style="margin-top:44px">The café model in 3D</h3>
 <p style="color:var(--mute);margin:0 0 12px">The 1:33 model turning on its own. Pick a shape to slide the four study rooms, lift the lids to look inside, or drag to turn it.</p>
@@ -214,8 +214,8 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key===
 }
 
 (function(){var iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(!iOS){document.getElementById('ar-qr2').hidden=false;document.getElementById('ar-txt').textContent='AR works on an iPhone or iPad. Scan this code with one: the 3D café opens there with the AR sheet ready. Tap Open in AR and the whole café sits on the table in front of you at 1:50 (about 50 cm across, roof off). Or tap the picture to download the AR model (.usdz).';
-document.getElementById('ar-ql').removeAttribute('rel');document.getElementById('ar-ql').setAttribute('download','good-company-cafe.usdz');}})();
+if(!iOS){document.getElementById('ar-qr2').hidden=false;document.getElementById('ar-txt').textContent='AR works on an iPhone or iPad. Scan this code with one: the 3D café opens there with the AR sheet ready. Tap Open in AR and the café appears around you at real size, with you standing inside. Or tap the picture to download the AR model (.usdz).';
+document.getElementById('ar-ql').removeAttribute('rel');document.getElementById('ar-ql').setAttribute('download','good-company-cafe-walkin.usdz');}})();
 </script>
 </body>
 </html>

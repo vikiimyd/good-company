@@ -121,14 +121,14 @@ button:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
       <button id="m-walk" aria-pressed="false">Walk in</button>
     </div>
   </header>
-  <div class="tools"><button id="t-tour" aria-pressed="false">Story tour</button><button id="t-time" title="Change the time of day">Morning</button><button id="t-sound" aria-pressed="true">Sound on</button><button id="t-roof" aria-pressed="false">Lift the roof</button><button id="t-ar">AR on a table</button></div>
+  <div class="tools"><button id="t-tour" aria-pressed="false">Story tour</button><button id="t-time" title="Change the time of day">Morning</button><button id="t-sound" aria-pressed="true">Sound on</button><button id="t-roof" aria-pressed="false">Lift the roof</button><button id="t-ar">AR walk-in</button></div>
   <p class="hint" id="hint">Drag to turn the building · pinch to zoom</p>
   <div class="toast" id="toast" hidden aria-live="polite"><b id="toast-t"></b><p id="toast-p"></p><div class="row" id="toast-r"></div></div>
-  <div class="sheet" id="ar" hidden role="dialog" aria-label="AR on a table">
-    <b>Put the café on your table</b>
-    <p id="ar-p">Loading the table-size model (1:50, about 50 cm across, roof off)…</p>
+  <div class="sheet" id="ar" hidden role="dialog" aria-label="Walk into the café in AR">
+    <b>Walk into the café at real size</b>
+    <p id="ar-p">Getting the AR café ready…</p>
     <img id="ar-qr" src="media/ar-qr.png" alt="QR code: open this page on an iPhone" width="140" height="140" hidden style="display:block;margin:10px 0 0;border-radius:10px;background:#fff;padding:6px">
-    <div class="row"><button class="go" id="ar-open" disabled>Open in AR</button><button id="ar-save" disabled>Save AR file</button><button id="ar-close">Close</button></div>
+    <div class="row"><button class="go" id="ar-open" disabled>Open in AR</button><button id="ar-table" disabled>Table size</button><button id="ar-save" disabled>Save AR file</button><button id="ar-close">Close</button></div>
   </div>
   <div class="acts" id="acts" hidden aria-label="What you can do here"></div>
   <div class="hud" id="hud" hidden aria-live="polite"></div>
@@ -969,24 +969,27 @@ function zipOne(name, data) {   // one stored file, enough for the Files app to 
   [[0, 0x06054b50, 4], [8, 1, 2], [10, 1, 2], [12, 46 + nm.length, 4], [16, cdOff, 4]].forEach(([o, v, n]) => n === 4 ? E.setUint32(o, v, true) : E.setUint16(o, v, true));
   return new Blob([L.buffer, nm, data, C.buffer, nm, E.buffer], { type: 'application/zip' });
 }
-const AR_URL = new URL('good-company-cafe.usdz', location.href).href;   // GitHub copy: a real .usdz beside the page
+const AR_URL = new URL('good-company-cafe-walkin.usdz', location.href).href;   // 1:1, you start inside (origin = a floor point just in front of you)
+const AR_TABLE = new URL('good-company-cafe.usdz', location.href).href;          // 1:50 table model
 function loadAR() {
   arBlob = { url: AR_URL };
-  $('ar-p').textContent = iOS ? 'Tap Open in AR, point the phone at a table and walk around the café (1:50, about 50 cm across, roof off). The model is about 38 MB, so give it a few seconds.'
-    : 'AR on a table works on an iPhone or iPad. Scan this code with one to open the café there, then tap AR on a table. Or tap Save AR file to download the model (.usdz).';
+  $('ar-p').textContent = iOS ? 'Stand somewhere open, tap Open in AR and point the phone at the floor. The café appears around you at real size (1:1): you start inside, in front of our climbing wall, with the Tulip table on your left. Walk around and look up at the dome. The file is about 32 MB, so give it a few seconds. Table size puts a small 1:50 model on a table instead.'
+    : 'The AR walk-in works on an iPhone or iPad. Scan this code with one to open this page there, then tap Open in AR: the café appears around you at real size and you start inside. Or tap Save AR file to download the model (.usdz).';
   $('ar-qr').hidden = iOS;
-  $('ar-open').disabled = !iOS; $('ar-save').disabled = false;
+  $('ar-open').disabled = !iOS; $('ar-table').disabled = !iOS; $('ar-save').disabled = false;
   return Promise.resolve();
 }
 $('t-ar').addEventListener('click', () => { $('ar').hidden = false; hideToast(); loadAR(); });
 $('ar-close').addEventListener('click', () => { $('ar').hidden = true; });
-$('ar-open').addEventListener('click', () => {
-  const a = document.createElement('a'); a.className = 'ql'; a.rel = 'ar'; a.href = AR_URL + '#allowsContentScaling=1';
+function quickLook(url) {
+  const a = document.createElement('a'); a.className = 'ql'; a.rel = 'ar'; a.href = url;
   const img = document.createElement('img'); img.alt = ''; a.appendChild(img); $('ar').appendChild(a); a.click();
   setTimeout(() => a.remove(), 4000);
-});
+}
+$('ar-open').addEventListener('click', () => quickLook(AR_URL + '#allowsContentScaling=0'));   // stays 1:1
+$('ar-table').addEventListener('click', () => quickLook(AR_TABLE + '#allowsContentScaling=1'));
 $('ar-save').addEventListener('click', () => {
-  const a = document.createElement('a'); a.href = AR_URL; a.download = 'good-company-cafe.usdz'; document.body.appendChild(a); a.click(); a.remove();
+  const a = document.createElement('a'); a.href = AR_URL; a.download = 'good-company-cafe-walkin.usdz'; document.body.appendChild(a); a.click(); a.remove();
 });
 if (/(^|#|&)ar($|&)/.test(location.hash.slice(1)) || /[?&]ar\b/.test(location.search)) { $('ar').hidden = false; loadAR(); }
 
